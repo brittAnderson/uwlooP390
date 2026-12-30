@@ -24,7 +24,7 @@ Although there are different flavors to this "slip box" approach the consistent 
   
   3. [Obsidian](https://obsidian.md/)
 
-  Obsidian is another very popular offering in the same space as the above. This one however will cost you money. I include it here because of its wide popularity. The overview page of the website provides a good general visual orientation to the offerings and features. 
+  Obsidian is another very popular offering in the same space as the above. Unlike the others it is not open source, but it is free to use, including for work; only optional add-ons such as syncing your notes between devices cost money. I include it here because of its wide popularity. The overview page of the website provides a good general visual orientation to the offerings and features. 
 
 ::: {.callout-tip title="Classroom Exercise"}
 
