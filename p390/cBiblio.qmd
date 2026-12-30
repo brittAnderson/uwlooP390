@@ -16,9 +16,9 @@ Although there are different flavors to this "slip box" approach the consistent 
   
   The [online manual](https://www.orgroam.com/manual.html) for org-roam provides a brief introduction and overview of the tool. Very, perhaps too, briefly you use various key commands to create nodes in your network and link them to others. You include notes on entries in your bibliographic system, or free standing notes organized around particular concepts. These links can be viewed both forward (things they link to) or backward (things that link to them), and there are also graphical views. A brief demonstration of some of these tools will be provided in class. 
   
-  2. [Dendron](https://github.com/dendronhq/dendron) - works with VS Code
+  2. [Foam](https://foambubble.github.io/foam/) - works with VS Code
   
-  This note-taking knowledge management tool is included here because it can interact well with the VS Code and Markdown approach we have been learning about through our use of Quarto. 
+  This note-taking knowledge management tool is included here because it can interact well with the VS Code and Markdown approach we have been learning about through our use of Quarto. Foam is an extension for VS Code. Your notes are just a folder of plain markdown (`.md`) files, and you link one note to another by writing its name in double square brackets, like `[[attention]]`. Foam then keeps track of the links in both directions and can draw them as a graph. See the [Foam documentation](https://docs.foam.md/) for more.
   
   One of the common features you will find for all these tools is the paring back of dependencies. Most rely on some sort of plain text system at their base. This means you can always just read your entries even if the fancy link and processing features break or prove unwieldy. This generally future proofs your "cards" and also often means that things can work faster and more robustly because there are fewer dependencies. 
   
@@ -28,17 +28,17 @@ Although there are different flavors to this "slip box" approach the consistent 
 
 ::: {.callout-tip title="Classroom Exercise"}
 
-Taking Dendron for a test drive. 
+Taking Foam for a test drive.
 
-1. Install Dendron from the VS Code Marketplace. 
-2. Fill out the survey and any extensions you want (I took all the recommended) and proceed to the tutorial.
-3. This should look quite familiar to you. The `qmd` files we have been writing are really just augmented versions of this `md` format. 
-4. Use the terminal to figure out what directory your notes are being stored in. 
-5. Use Ctrl-L to create a new note then navigate back to the tutorial.
-6. The authors keep talking about `vim`. Look up what `vim` is. Do you have `vim` or its more difficult cousin `vi` on your computer? Try to open one or the other in a terminal. 
-7. How do you create a note hierarchy?
-8. View the tree mode.
-9. Use the Command Palette to view all the Dendron related commands, and at least read the next steps. 
+1. Use the terminal to make a folder for your notes, for example `mkdir ~/notes`, then `cd ~/notes` and open it in VS Code with `code .` (Windows users: do this in your Ubuntu terminal, as usual).
+2. Install Foam from the VS Code Marketplace (search for "Foam"; the publisher is Foam). Windows users: if VS Code offers to "Install in WSL: Ubuntu", accept, so that Foam can see your notes folder.
+3. Use the Command Palette to run `Foam: Create New Note`. Give it a title and write a few lines. This should look quite familiar to you. The `qmd` files we have been writing are really just augmented versions of this `md` format.
+4. In that note, type `[[` and the name of a note that doesn't exist yet. Foam calls this a placeholder. Ctrl-click (Cmd-click on a Mac) the link to create the note.
+5. Make at least four notes on a topic from one of your courses, and link them to each other.
+6. Open the Connections panel (in the Explorer sidebar) to see which notes link to the current note, and which notes it links to.
+7. Run `Foam: Show Graph`. Which note is most connected?
+8. Your notes are plain text. Go back to your terminal and use `ls` and `cat` to read them without VS Code. Look up `vim`. Do you have `vim` or its more difficult cousin `vi` on your computer? Try to open one of your notes with one or the other.
+9. Use the Command Palette to view all the Foam related commands, and try `Foam: Open Today's Note` (Alt-D). How might a daily note fit with the lab notebooks we discussed earlier?
  
 :::
 
