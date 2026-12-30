@@ -68,9 +68,9 @@ It depends on what system you have. See the operating system appendices.
 <details>
 <summary>Expected outcomes</summary>
 
-If you see a version number: Git is already installed! Skip to section 2.3.
+If you see a version number: Git is already installed! Skip ahead to "Configure Your Name".
 
-If you see "command not found": You need to install git (proceed to 2.2).
+If you see "command not found": You need to install git (see the operating system appendices).
 </details>
 
 <details>
@@ -916,7 +916,7 @@ Good commit messages:
 When collaborating, clear commit messages help others understand the project's history.
 </details>
 
-### 5.7 Check Log
+### Check Log
 
 **Task:**
 ```bash

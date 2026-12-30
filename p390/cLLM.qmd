@@ -42,7 +42,7 @@ The usage guide for aider is found [here](https://aider.chat/docs/usage.html).
 
 ## Run locally
 
-Using a LLM can mean different things. There is the training of the LLM and then there is the inference made by the LLM. The former often takes the large data centers that you hear about, but it can be done for smaller size models on work stations. You and I are unlikely to have a sufficiently capable machine. However, dowloading the trained parameters and running a model locally is very doable with higher end commercially available desktops (and some "gaming" laptops). These can be augmented with local sources to probe particular topics. You can also run them in a server mode so that you could have a user "talking" to your local model without any data crossing the internet. This gives your greater privacy, control, and reproducibility.
+Using a LLM can mean different things. There is the training of the LLM and then there is the inference made by the LLM. The former often takes the large data centers that you hear about, but it can be done for smaller size models on work stations. You and I are unlikely to have a sufficiently capable machine. However, downloading the trained parameters and running a model locally is very doable with higher end commercially available desktops (and some "gaming" laptops). These can be augmented with local sources to probe particular topics. You can also run them in a server mode so that you could have a user "talking" to your local model without any data crossing the internet. This gives your greater privacy, control, and reproducibility.
 
 Running a model locally benefits from a GPU and RAM. With advances in quantization a speedy CPU helps, but is less critical. Some of the new AMD chips have integrated GPUs that are quite capable. 
 
@@ -67,7 +67,7 @@ With a model running locally you could use this in your experimental pipeline to
 
 What are the mechanics we need for this? We need our model to accept input and generate output and we need a method to transfer the elements of the conversation back and forth. The first stage is to think of the components we have used so far and how we might stitch them together for this task. 
 
-It is also a useful transitional step to work incrementally. First, maybe try to set up an interface to allow someone to talk to the model via a web interface. Then you might be able to figure out how to use [GET and POST](link) from PHP to communicate between two web servers. There are definitely better ways to do that, but it is a fairly direct starting point. If you want an additional challenge perhaps try to use the tool: [curl](https://medium.com/@kevinkoech265/curl-a-deep-dive-into-command-line-data-transfer-8361a85b177d).
+It is also a useful transitional step to work incrementally. First, maybe try to set up an interface to allow someone to talk to the model via a web interface. Then you might be able to figure out how to use [GET and POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) from PHP to communicate between two web servers. There are definitely better ways to do that, but it is a fairly direct starting point. If you want an additional challenge perhaps try to use the tool: [curl](https://medium.com/@kevinkoech265/curl-a-deep-dive-into-command-line-data-transfer-8361a85b177d).
 
 
 ### Why Might You Want To Do This?
@@ -120,7 +120,7 @@ cd ~/aider_tutorial
 
 Copy the `pong_buggy.py` file from the course materials into your working directory.
 
-In order for you to have something structured to play with I had an LLM create a version of Pong with two bugs. You will use aider and a model of your choosing to find the bugs and fix them. Ideally, without having to know very much about the game was even programmed.
+In order for you to have something structured to play with I had an LLM create a version of Pong with two bugs. You will use aider and a model of your choosing to find the bugs and fix them. Ideally, without having to know very much about how the game was programmed.
 
 ## Launch Aider
 
@@ -137,10 +137,10 @@ Aider will ask if you want to create a git repository. Type `y` and press Enter.
 At the aider prompt, type:
 
 ```
-/model meta-llama/llama-3.2-3b-instruct:free
+/model openrouter/<model-name>
 ```
 
-This connects you to a free model via OpenRouter. You should see confirmation that the model has been set. I have chose one example available at the time of writing. This may no longer be available. Feel free to chose any free alternative you fancy. 
+Replace `<model-name>` with the official name of one of the free models you found on OpenRouter (the one you copied with the clipboard icon, ending in `:free`). The `openrouter/` at the front tells aider to send your requests through OpenRouter. You should see confirmation that the model has been set. Free models come and go, so pick whichever free model you fancy. 
 
 ##  Add the File to Aider's Context
 
@@ -148,7 +148,7 @@ This connects you to a free model via OpenRouter. You should see confirmation th
 /add pong_buggy.py
 ```
 
-This tells aider which file you want to work with, and give aider access to make changes to that file. 
+This tells aider which file you want to work with, and gives aider access to make changes to that file. 
 
 ## Ask Aider to Identify Problems
 

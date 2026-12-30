@@ -10,7 +10,7 @@ To have a website viewable by the world it must be hosted on a server that is vi
 :::callout-warning
 Github and Quarto can change their procedures from time to time, and even minor changes in the file format can have big effects on whether things work or you get an error. Go slow. Read error messages. Your first assumption should be that you made a mistake, but if you are careful and verify that things are exactly as depicted here then you could consider if some process has changed. The error message will be your guide. If you do find that something is out of date please generate an issue (if not a pull request) so that I can fix it, and others do not have to share your pain. 
 
-Also, you must be careful to distinguish what is running where. You will have a repository on github **and** on your laptop. Changes propagate between the two only when send them from one to the other. Changes are your laptop must be pushed to Github. Github changes must be pulled to your laptop. 
+Also, you must be careful to distinguish what is running where. You will have a repository on github **and** on your laptop. Changes propagate between the two only when you send them from one to the other. Changes on your laptop must be pushed to Github. Github changes must be pulled to your laptop. 
 
 Make sure you know what the `localhost` means. Quarto can run a web server on your laptop and open the page in your browser. It will look like a web page from the internet, but it isn't. It is what the internet would see if you sent things to Github. If the address bar in your browser shows `localhost` you are running locally. If it shows <username>.github.io you are on the internet. 
 
@@ -21,7 +21,7 @@ Assuming you have created your Github account you should be able to create a min
 1. Go to your Github personal dashboard and create a new repository. The repo **must** be named your username.github.io. 
 2. Use your terminal on your laptop to clone this repo to your local computer. 
    If you are using an ssh key for your authentication make sure you copy the ssh clone address and not the "https" one. 
-3. On your laptop cd into the correct directory using a terminal (inside VS Code is fine, but I find it much more difficult to keep track of where I am when I do that). Using your *terminal* do `echo "hello world" > index.html.`
+3. On your laptop cd into the correct directory using a terminal (inside VS Code is fine, but I find it much more difficult to keep track of where I am when I do that). Using your *terminal* do `echo "hello world" > index.html`.
 4. Verify that you can see that file in your directory. You can look with the `ls` command in your terminal.
 5. Then `git add`, `git commit` , and `git push` that file to your Github remote. 
 6. Open up your dashboard on github. Look at the repo. Refresh your browser, and verify you see `index.html` in the code window.
@@ -30,7 +30,7 @@ Assuming you have created your Github account you should be able to create a min
 
 ### Making a real website
 
-    A "real" website will have many files in many folders. They will generally have an ending of `html`, at least for a basic, static, website. Writing html directly is tedious and we want to use our computer to avoid the tedium. Therefore we will use quarto so that we can write `qmd` files that are easier to write and understand, and where, if using VS Code, we can get lots of real time help and prompts. Then we will use the preview and render functions of quarto to convert our qmd files to html files. We will need to make sure that the location of the html files is distinct from our qmd for clarity. Thus, we will have to be careful in configuing both the files on our laptop that tell quarto what to do. And the repository on Github that tells Github what to do when it receives our pushed files. 
+A "real" website will have many files in many folders. They will generally have an ending of `html`, at least for a basic, static, website. Writing html directly is tedious and we want to use our computer to avoid the tedium. Therefore we will use quarto so that we can write `qmd` files that are easier to write and understand, and where, if using VS Code, we can get lots of real time help and prompts. Then we will use the preview and render functions of quarto to convert our qmd files to html files. We will need to make sure that the location of the html files is distinct from our qmd for clarity. Thus, we will have to be careful in configuing both the files on our laptop that tell quarto what to do. And the repository on Github that tells Github what to do when it receives our pushed files. 
 	
 ### Quarto Setup (you are doing this to the files on your laptop)
 
@@ -72,7 +72,7 @@ Assuming you have created your Github account you should be able to create a min
    [Your professional contact information]
    ```
 
-5. **Configure for GitHub Pages deployment** by editing the `_quarto.yml` on your laptop. The key change here is the output_dir variable. We want to make sure that when quarto turns our qmd files into html that it stores those html files in a directory called "docs":
+5. **Configure for GitHub Pages deployment** by editing the `_quarto.yml` on your laptop. The key change here is the `output-dir` setting. We want to make sure that when quarto turns our qmd files into html that it stores those html files in a directory called "docs":
    ```yaml
    project:
      type: website
@@ -136,7 +136,7 @@ Do **not** make the blog repository a subdirectory of your website repository. H
 
 2. **Clone the repository** to your local machine:
    ```bash
-   #pick the location where you want the respository to be
+   #pick the location where you want the repository to be
    cd <path>/somewhere-i-keep-my-repos/
    git clone https://github.com/username/blog.git
    cd blog
@@ -182,24 +182,24 @@ Be careful here. This is of "type" blog, but you will have a section "website."
    ```yaml
    project:
      type: website
-	 site-url: https://your-website-url.example.com # you must change this appropriately for RSS feeds to work properly
      output-dir: docs
 
    website:
-     site-url: "https://username.github.io/blog"
+     site-url: "https://username.github.io/blog" # you must change this appropriately for RSS feeds to work properly
      title: "Your Blog Title"
      description: "A place for thinking out loud"
-     right:
-      - about.qmd
-      - icon: github
-        href: https://github.com/
-		
+     navbar:
+       right:
+         - about.qmd
+         - icon: github
+           href: https://github.com/
+
    format:
      html:
        theme:
          - cosmo
          - brand
-       css: styles.css	
+       css: styles.css
    ```
    
    Replace `username` with your actual GitHub username. The `site-url` field ensures RSS feeds and internal links use the correct base path (`/blog`).
@@ -221,7 +221,7 @@ Posts are just separate Quarto documents with structured metadata. The metadata 
 
 1. **Create a new post directory**:
 
-	This command assumes you are alread in the base directory for you blog repository. 
+   This command assumes you are already in the base directory for your blog repository. 
 	
    ```bash
    mkdir -p posts/first-post

@@ -11,7 +11,8 @@
 [Opensource alternative](https://vscodium.com/)
 
 #### Installing VS Code
-    See the operating system specific appendices.
+
+See the operating system specific appendices.
 
 #### Using VSCode
 
@@ -29,7 +30,7 @@
  [Emacs](https://www.gnu.org/software/emacs/).
  [VIM](https://www.vim.org/)
  [Jupyter Notebooks](https://jupyter.org/)
-  An environment for interactively analyzing and visualizing data. Can generate very [nice output](https://next.jupyterbook.org/). 
+  An environment for interactively analyzing and visualizing data. Can generate very [nice output](https://jupyterbook.org/). 
   It can be mixed with VS Code, but is most often used directly in a web browser.
   {{< video https://www.youtube.com/watch?v=suAkMeWJ1yE 
 title="Intro to using Jupyter Notebooks in VS Code" >}}

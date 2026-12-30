@@ -1,12 +1,12 @@
 ## Writing Scientific Documents
 
-Writing scientific documents is more than writing papers. It can also include posters, websites, books, and all of these may require images, graphs, references, formuals, and even code.
+Writing scientific documents is more than writing papers. It can also include posters, websites, books, and all of these may require images, graphs, references, formulas, and even code.
 
 One way the computer eases this process is by allowing us to write in a more familiar language and then letting the computer take over the process of exporting the more verbose and complex text necessary to produce the final version, which might, for example, be a webpage or pdf.
 
-The pieces of this pathway that we will use are a languge for writing, often lumped under the generic heading of markup languages, a program for converting our markup into an intermediate language that looks more like a programming language, and a final processor, again a computer program, that will generate the final document from our intermediate representation. 
+The pieces of this pathway that we will use are a language for writing, often lumped under the generic heading of markup languages, a program for converting our markup into an intermediate language that looks more like a programming language, and a final processor, again a computer program, that will generate the final document from our intermediate representation. 
 
-While we can write our initial markup version on any text editor, if we use a tool intended for this use it can help us avoid typos and having to look up lots of details. It can take our initial few characters and prompt us for the correct contintuations and completions. Thus IDEs can also make very effective writing tools. 
+While we can write our initial markup version on any text editor, if we use a tool intended for this use it can help us avoid typos and having to look up lots of details. It can take our initial few characters and prompt us for the correct continuations and completions. Thus IDEs can also make very effective writing tools. 
 
 The languages we will use for text generation are first LaTeX and second Markdown. The first is used primarily for typesetting mathematics and code. The latter can also be used for that, requires less work to get going, but is still, for the moment, somewhat less comprehensive in the complexity of documents it can render. 
 
@@ -27,7 +27,7 @@ VS Code is far from your only option. For technical writing and collaboration ma
 
 The university provides you with a full subscription to Overleaf. Overleaf allows you to use LaTeX like you might use a Google Doc. You can collaboratively write and edit with collaborators. In the last year I have used Overleaf to write two grant proposals with collaborators. Because Overleaf is LaTeX focused it has a number of helpful features to give you hints while you write and templates to get you started. 
 
-[LaTeX and Knitr in Overleaf](https://www.overleaf.com/learn/latex/Knitr)\]\[knitr\]\] with overleaf. 
+[LaTeX and Knitr in Overleaf](https://www.overleaf.com/learn/latex/Knitr) 
 [A scientific poster with Overleaf?](https://www.overleaf.com/latex/templates?q=poster)
 
 Beamer is a presentation mode that produces pdf slides from a LaTeX source.
@@ -35,7 +35,7 @@ Beamer is a presentation mode that produces pdf slides from a LaTeX source.
 Overleaf has a beginners [tutorial](https://www.overleaf.com/learn/latex/Beamer_Presentations%3A_A_Tutorial_for_Beginners_(Part_1)%E2%80%94Getting_Started). 
 
 
-Nature will [let you submit your manuscript](https://www.nature.com/srep/author-instructions/submission-guidelines\) from an Overleaf template.
+Nature will [let you submit your manuscript](https://www.nature.com/srep/author-instructions/submission-guidelines) from an Overleaf template.
 
 ### RStudio
 
@@ -51,7 +51,7 @@ Once you have a tool where you can write. You will need to write in a language. 
 
 ### LaTeX
 
-We will not be using LaTeX as our primary markup language since it does not natively support the ability to evaluate code inline. This functionality can be added by following a multistage process where code blocks are marked and a first pass executes the code and inserts the output into the .tex file. Then the .tex file can be processed as usual. Given the complexity of this work flow it is not necessary or advised for beginners. A general discussion of this approach though, for those interested, can be found by reading more about [noweb](https://cran.r-project.org/web/packages/noweb/vignettes/noweb.pdflink). 
+We will not be using LaTeX as our primary markup language since it does not natively support the ability to evaluate code inline. This functionality can be added by following a multistage process where code blocks are marked and a first pass executes the code and inserts the output into the .tex file. Then the .tex file can be processed as usual. Given the complexity of this work flow it is not necessary or advised for beginners. A general discussion of this approach though, for those interested, can be found by reading more about [noweb](https://cran.r-project.org/web/packages/noweb/vignettes/noweb.pdf). 
 
 While LaTeX is more than we need to get started it is one of the oldest typesetting languages, and therefore many more modern languages have inherited some of its conventions and use its syntax for writing mathematical equations. Thus, knowing some LaTeX basics is highly desirable. 
 
@@ -65,7 +65,7 @@ Instead of having to insert a lot of `<section> ... </section>` type anchors in 
 
 - LaTeX
   - [LaTeX](https://www.latex-project.org/)
-- [A guide to LaTex for Word Users (pdf)](https://ctan.math.washington.edu/tex-archive/info/latex4wp/latex4wp.pdf)
+- [A guide to LaTeX for Word Users (pdf)](https://mirrors.ctan.org/info/latex4wp/latex4wp.pdf)
 - The descendants of [markdown](https://en.wikipedia.org/wiki/Markdown)
 - Quarto/Qmd
   -   [Quarto](https://quarto.org/) 
@@ -109,7 +109,7 @@ quarto use template quarto-journals/elsevier
 
 This will result in several questions for you to answer. When you are done you have starter versions of all the pieces you will need to get going. 
 
-Note Bene (Jan 2026). I ran into a bug when trying to render. You will need to navigate to the `./_extensions/quarto-journals/elsevier/elsarticle.cls` and delete that first `%` on line 1368. You only need to do this if you get an error that talks about `bibsection` and `bmsection`. See this [issue](https://github.com/quarto-journals/elsevier/issues/41)
+Nota Bene (Jan 2026). I ran into a bug when trying to render. You will need to navigate to the `./_extensions/quarto-journals/elsevier/elsarticle.cls` and delete that first `%` on line 1368. You only need to do this if you get an error that talks about `bibsection` and `bmsection`. See this [issue](https://github.com/quarto-journals/elsevier/issues/41)
 
 ### Citations and References
 
@@ -199,6 +199,6 @@ Quarto also [supports](https://quarto.org/docs/presentations/beamer.html) Beamer
 
 ### Academic Posters
 
-[Typest](https://github.com/quarto-ext/typst-templates/tree/main/poster)
+[Typst](https://github.com/quarto-ext/typst-templates/tree/main/poster)
 
 [Scientific Posters with Quarto](https://quarto.org/docs/output-formats/typst-custom.html)

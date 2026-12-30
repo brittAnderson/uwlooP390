@@ -152,7 +152,7 @@ with open("posner_data.csv", "w", newline="") as f:
 
 Notice: no string concatenation, no manual commas, no `str()` calls. The module handles all of it. If you add a column, you add it to the dictionary and the fieldnames list—done.
 
-In the examples above you have been writing and reading from files. Python has some nice, simple ways for handling files. Files are dealt with by something called a handler. You use open to create or open a file. When you do this there are some required fields, such as the name of the file, and the mode (read, write, both) that you want the file dealth with. Then it is customary to give it a temporary name you can use to refer to this handler. You will often see "f", but you can use anything, e.g. `posner_data_f` might help you keep track of what this handle points to.
+In the examples above you have been writing and reading from files. Python has some nice, simple ways for handling files. Files are dealt with by something called a handler. You use open to create or open a file. When you do this there are some required fields, such as the name of the file, and the mode (read, write, both) that you want the file dealt with. Then it is customary to give it a temporary name you can use to refer to this handler. You will often see "f", but you can use anything, e.g. `posner_data_f` might help you keep track of what this handle points to.
 
 ### Reading CSV
 

@@ -16,7 +16,7 @@ R --version
 You should see some information about you R version.
 
 :::callout-tip 
-When you try to install packages in R you may find error messages telling you you are missing some Ubuntu packages. Typically it will tell you exactly what package you need to install. To install it you use the `sudo apt install <packagename>` invocation in your terminal. Occassionally you will also need to run `sudo apt update` to make sure your list of avaialble packages is current. 
+When you try to install packages in R you may find error messages telling you you are missing some Ubuntu packages. Typically it will tell you exactly what package you need to install. To install it you use the `sudo apt install <packagename>` invocation in your terminal. Occasionally you will also need to run `sudo apt update` to make sure your list of available packages is current. 
 
 Next, see if you have VS code accessible from Ubuntu. Type `code` in the Ubuntu terminal and see if VSCode launches. To have VS Code see all your Ubuntu programs you must start it from the Ubuntu side. 
 
@@ -41,7 +41,7 @@ library(tidyverse)
 ```
 :::
 
-Occassionally, the csclub mirror goes down. Just pick one that isn't. 
+Occasionally, the csclub mirror goes down. Just pick one that isn't. 
 
 The [tidyverse](https://www.tidyverse.org/) is a very popular collection of R code that itself will depend on many additional pieces of R code and other packages, some R and some not.
 
@@ -49,7 +49,7 @@ Note that you do not want to install packages repeatedly. Once you have installe
 
 ## Mix R Code with Text for Reproducible and Documented Workflows 
 
-Here is an example of embedding R code in a qmd document. In this code we download and install a package if necessary (the `if` statement). Then we use that package to load some data and generate a plot. The plot you see in this document is the result of that code. I did not cut and paste a png. 
+Here is an example of embedding R code in a qmd document. In this code we load two packages (you need to have installed them first, as shown above). Then we use them to load some data and generate a plot. The plot you see in this document is the result of that code. I did not cut and paste a png. 
 
 ```{r}
 #| warning: false
@@ -103,7 +103,7 @@ Each of three datatypes in R are demonstrated. In your interpreter type each of 
 
 ## Data.Frames
 
-`Data.Frames` are particularly central to the R analysis model and are a killer feature. Think of `data.frame`s as a supercharged spreadsheet with columnn names. You can gain some familiarity with  `data.frame`s by examining some of the built-in `data.frame`s that come with the basic R installation. 
+`Data.Frames` are particularly central to the R analysis model and are a killer feature. Think of `data.frame`s as a supercharged spreadsheet with column names. You can gain some familiarity with  `data.frame`s by examining some of the built-in `data.frame`s that come with the basic R installation. 
 
 
 ```{r}
@@ -137,7 +137,7 @@ What is going on here?
 
 ## Practice
 
-While qmd files and Quarto are great for writing documents with code in it, they are not idea for exploring in a quick and interactive way. For that use a terminal or console (basically synonyms; you may also hear "command line"). In VSCode you have a menu that will create a new terminal where you can start R with the command `R`.
+While qmd files and Quarto are great for writing documents with code in it, they are not ideal for exploring in a quick and interactive way. For that use a terminal or console (basically synonyms; you may also hear "command line"). In VSCode you have a menu that will create a new terminal where you can start R with the command `R`.
 
 1. Sort (or `order`) cars by the `dist` variable.
 2. Find the mean and standard deviation of the speed of the cars. Yes, you will have to search for the correct commands.
@@ -174,10 +174,10 @@ for  (m in ml) {
 
 1. Edit the above so that it prints the individual number each time it goes through the loop, and not the whole list.
 2. Create a list of at least 8 individual characters.
-   1.Make sure they are **not** in alphabetical order
-   2.Print the letters one at a time.
-   3.Print the letters sorted alphabetically one at a time, but *do not* overwrite your original list.
-   4.Print the letters from both lists with a `format` command that says which position the letter is in.
+   1. Make sure they are **not** in alphabetical order
+   2. Print the letters one at a time.
+   3. Print the letters sorted alphabetically one at a time, but *do not* overwrite your original list.
+   4. Print the letters from both lists with a `format` command that says which position the letter is in.
 
 ```{r}
 #| code-fold: true

@@ -32,7 +32,7 @@ This python program will, assuming you have installed pygame, launch a window an
 
 :::
 
-One of the better ways to get started is to gradually hand in functionality one step at a time until you have the basics of what you need on a trial and then to refine that to loop through the multiple trials you will probably need. 
+One of the better ways to get started is to gradually add in functionality one step at a time until you have the basics of what you need on a trial and then to refine that to loop through the multiple trials you will probably need. 
 
 Here is an example of a bit of code that shows some elementary use of the mouse, response time, shape and text functionality. 
 
@@ -411,4 +411,4 @@ sys.exit()
 
 #### Future Steps
 
-You will want to save your data. As a first step see if you can [open a file](https://www.w3schools.com/python/python_file_handling.asp), and the if you can use the dictionary created to [add lines to a csv file](https://docs.python.org/3/library/csv.html). 
+You will want to save your data. As a first step see if you can [open a file](https://www.w3schools.com/python/python_file_handling.asp), and then if you can use the dictionary created to [add lines to a csv file](https://docs.python.org/3/library/csv.html). 
