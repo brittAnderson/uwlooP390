@@ -15,7 +15,7 @@ Two of the most powerful tools for data analysis are R dataframes and Python pan
 ## Prerequisites
 
 - You have R installed and can run R code
-- You have Python installed with pandas library (`pip install pandas` or `uv pip install pandas`)
+- You have Python installed with pandas library (`uv pip install pandas` with your virtual environment active)
 - You can execute code in either RStudio, Jupyter notebooks, or your preferred IDE
 
 ```{r}

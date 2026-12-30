@@ -91,18 +91,9 @@ Write an article with quarto/qmd and using any of the linked article formats. Ea
 
 Before you begin you will want to make sure you have a LaTeX system installed. You will find some instructions in the operating system specific appendices, but for convenience a short instruction is to: 
 
-For the WSL people (in your WSL/Ubuntu terminal)
+In your terminal (your Ubuntu terminal if you are on Windows), with Quarto already installed:
 ```sh
-sudo apt update
-sudo apt install texlive-full
-```
-
-And for the Mac people
-```sh
-brew install --cask mactex
-# Add to PATH:
-echo 'export PATH="/Library/TeX/texbin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
+quarto install tinytex
 ```
 
 

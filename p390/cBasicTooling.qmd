@@ -41,7 +41,7 @@ Quarto is a scientific and technical publishing system that allows you to combin
 ### Setup for VS Code
 
 1.  **Install Quarto CLI**: Download and install from [quarto.org](https://quarto.org/docs/get-started/).
-    Again, yet another warning for Windows users. You may also need to install this in the linux terminal so that you have it available on the linux side of things. Currently, the easiest way to do this seems to be to download the "deb" file from [here](https://quarto.org/docs/get-started/index.html) to a directory visible within the linux side (you can find that in your windows finder. Scroll down to network and you can open up the linux, ubuntu, home, your user name, and place it there if you, for example, downloaded it to the windows download folder). Then you will need to `cd` your linux terminal to the same exact directory and run a particular command: `sudo dpkg -i <name of quarto deb file>`. 
+    Again, yet another warning for Windows users. You need to install Quarto in your Ubuntu (WSL) terminal so that you have it available on the linux side of things. Follow the Quarto section of the Windows appendix. 
 	
 2.  **VS Code Extension**: Install the **Quarto** extension from the VS Code Marketplace.
 

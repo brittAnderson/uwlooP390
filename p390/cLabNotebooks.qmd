@@ -39,9 +39,9 @@ The path to your virtual environment may be different. Adjust the line in the ne
 1.  **Activate your virtual environment and install Jupyter:**
 
     ```bash
-    source venv/bin/activate
+    source .venv/bin/activate
     
-    pip install jupyter ipykernel
+    uv pip install jupyter ipykernel
     ```
 
 2.  **Launch Jupyter Notebook:**

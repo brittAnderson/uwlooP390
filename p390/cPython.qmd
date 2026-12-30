@@ -11,11 +11,11 @@ Unlike R, you do not install python packages from within an interpreted environm
 First, initiate the virtual environment and declare the python version to use. You will first create the environment. Then you will **activate** it. I find this far easier in a shell/terminal/command-line environment. 
 
 ```bash
-uv venv --python 3.10
+uv venv --python 3.11
 source .venv/bin/activate
 ```
 
-NB: As of 2025 the most recent version of python that works well with psychopy is said to be 3.10. 
+NB: Python 3.10 reached its end of life in October 2026. We use 3.11, which current releases of [PsychoPy](https://www.psychopy.org/download) target, in case you want to try PsychoPy later. 
 
 This will create a new *hidden* (directories starting with a "dot" like `.venv` will not display on many operating systems unless you specifically ask to see them.) directory called `.venv` inside the directory where you invoked that command. To activate the virtual environment you do `source <path-to>/.venv/bin/activate`. 
 

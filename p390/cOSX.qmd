@@ -2,29 +2,50 @@
 
 ## Homebrew
 
+Homebrew requires macOS 15 (Sequoia) or newer. Intel Macs are not supported.
+
 [Homebrew installation instructions](https://docs.brew.sh/Installation)
 
+**Don't skip the last step.** When the installer finishes it prints a "Next steps" section with commands that put Homebrew on your PATH. If you skip them, your terminal will answer every `brew` command with "command not found". On Apple Silicon Macs those commands are:
+
+```sh
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+```
+
+Then close and reopen your terminal and check that `brew --version` works.
+
 ## Git
-[Install Mac](https://git-scm.com/install/mac)
+
+With Homebrew installed, run `brew install git` in your terminal. Other options are listed on the [git download page for Mac](https://git-scm.com/install/mac).
 
 ## VS Code
 
 [Install Mac](https://code.visualstudio.com/docs/setup/mac)
 
-## Texlive
+## LaTeX (for PDF output)
 
-Get it via Homebrew with `brew install texlive` then export to pdf via quarto works well. 
+Quarto needs a LaTeX installation to make PDFs. Use the one Quarto recommends, TinyTeX, and install it *after* you have installed Quarto (see below):
+
+```sh
+quarto install tinytex
+```
+
+Quarto will add any extra LaTeX packages a document needs the first time you render it. See the [Quarto PDF engine documentation](https://quarto.org/docs/output-formats/pdf-engine.html) for details.
 
 ## UV
-This is a new tool that will take care of installing python version, python libraries, and initiating virtual environments. Many operating systems come with a version of python already installed. If you install additional versions to the global workspace you can get conflicts that can be very frustrating and challenging to fix. 
 
-First, get [uv](https://docs.astral.sh/uv/getting-started/installation/).
+This is a tool that will take care of installing python versions, python libraries, and creating virtual environments. Many operating systems come with a version of python already installed. If you install additional versions to the global workspace you can get conflicts that can be very frustrating and challenging to fix.
 
-Second, [install a version of python](https://docs.astral.sh/uv/guides/install-python/). 
+First, get uv. With Homebrew installed, run `brew install uv`. Other options are on the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/).
 
-Third, [practice setting up a virtual environment](https://docs.astral.sh/uv/guides/install-python/).
+Second, [install a version of python](https://docs.astral.sh/uv/guides/install-python/).
+
+Third, [practice setting up a virtual environment](https://docs.astral.sh/uv/pip/environments/).
 
 Fourth, [install some packages](https://docs.astral.sh/uv/pip/packages/).
+
+See @sec-venv-appendix for a worked example.
 
 ## R
 
@@ -33,5 +54,4 @@ Fourth, [install some packages](https://docs.astral.sh/uv/pip/packages/).
 ## Quarto
 
 [Getting started](https://quarto.org/docs/get-started/index.html)
-
 

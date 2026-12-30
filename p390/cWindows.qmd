@@ -8,41 +8,95 @@
 
 ## Context
 
-   Windows is a very locked down system. Developing applications for windows using only windows tools can be limiting. You don't know what you will want to do in the future. By using a linux style system with linux inflected tools you will be learning general methods that will broaden what you can do in the future, but living in two worlds can be tricky and you will need to keep straight when you are in windows proper and when you are in the subsystem for linux. 
+   Windows is a very locked down system. Developing applications for windows using only windows tools can be limiting. You don't know what you will want to do in the future. By using a linux style system with linux inflected tools you will be learning general methods that will broaden what you can do in the future, but living in two worlds can be tricky and you will need to keep straight when you are in windows proper and when you are in the subsystem for linux.
+
+   A rule of thumb for this course: after WSL is installed, every command in these notes is typed in your **Ubuntu terminal**, not in PowerShell or the Windows Command Prompt. When an installation page offers both a Windows command and a Linux command, use the Linux one.
 
 ## Windows Subsystem for Linux
-  This is a relatively new feature for the Windows operating system that lets you install a linux virtual machine inside your current Windows distribution. You can thus "use" linux while still running windows. You can use it just for terminal commands or you can run some visual applications as well. 
+
+  The Windows Subsystem for Linux (WSL) lets you run a Linux system inside Windows. You can thus "use" linux while still running windows. You can use it just for terminal commands or you can run some visual applications as well.
 
 ### Make sure you are on Windows 10 or 11 and that you are updated.
 
-There will be two steps to this process. First you will install windows subsystem for linux, usually just called WSL. This will be easier if you have the [windows power shell](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.5) available.  
+WSL needs Windows 11, or Windows 10 version 2004 (build 19041) or newer. Note that Microsoft ended support for Windows 10 in October 2025, so if you can upgrade to Windows 11 you should.
 
-Once you have installed WSL you will then install a linux distribution. Since ubuntu is one of the most common and best documented of the linux distributions that is the distribution I suggest you start with.
-You will use power shell to get wsl and ubuntu installed. After having done that you will primarily use the linux terminal that you have installed. This can be launched via you applications. Just look for Ubuntu. 
-    
-### Then follow the instructions per [microsoft](https://learn.microsoft.com/en-us/windows/wsl/install).
+### Install WSL and Ubuntu
+
+The full instructions are on [Microsoft's WSL install page](https://learn.microsoft.com/en-us/windows/wsl/install). In short:
+
+1. Open PowerShell as an administrator: search for PowerShell in the Start menu, right-click it, and choose "Run as administrator". The PowerShell that comes with Windows is all you need.
+2. Type `wsl --install` and press enter. This installs WSL and the Ubuntu distribution of Linux. Ubuntu is one of the most common and best documented of the linux distributions, so it is the one I suggest you use.
+3. Restart your computer when it finishes.
+4. Ubuntu will open and ask you to create a Linux username and password. These are separate from your Windows login. **Write the password down.** You will need it every time you run a command starting with `sudo`. When you type it nothing will appear on the screen; that is normal.
+
+After that you will primarily use the linux terminal that you have installed. You can launch it from your applications. Just look for Ubuntu.
+
+### Keep Ubuntu up to date
+
+In your Ubuntu terminal run the following now, and again from time to time:
+
+```sh
+sudo apt update
+sudo apt upgrade
+```
 
 ## VSCode
 
-   This is an integrated development environment for numeous coding languages including the three file types that we will focus on: .qmd, .py, and .r files. 
-   
-   Downloading it and having it play nice with your linux environment requires special care. Make sure you follow instructions specifically related to wsl. Usually you will install the Windows VS Code application, but when you go to "launch" it for files that will be stored in your linux land you will use your *linux* terminal with the command `code .`. Don't forget the period. That should start it from your home directory in linux land. 
+   This is an integrated development environment for numerous coding languages including the three file types that we will focus on: .qmd, .py, and .r files.
 
-   [Install](https://code.visualstudio.com/download)
+   Downloading it and having it play nice with your linux environment requires special care. See [VS Code's WSL instructions](https://code.visualstudio.com/docs/remote/wsl). The key steps are:
+
+   1. [Install](https://code.visualstudio.com/download) the *Windows* VS Code application. When the installer asks, keep the "Add to PATH" option checked.
+   2. In VS Code install the **WSL** extension (published by Microsoft).
+   3. To work on files that are stored in your linux land, open your *linux* terminal, `cd` to the folder you want to work in, and type `code .`. Don't forget the period: it means "this folder". VS Code will open on that folder, and you should see "WSL: Ubuntu" in the bottom-left corner of the window. If `code` is not found, close and reopen the Ubuntu terminal.
+
+   Always start VS Code this way when working on course material. That way VS Code sees the R, Python and Quarto installed in Ubuntu rather than any copies installed in Windows.
 
 ## Git
 
-If you are using WSL then you probably already have it. Enter you WSL terminal and try `git --version`. If you see an answer you have it. If you don't want to use WSL you can [install](https://git-scm.com/install/windows) it for Windows directly. 
+If you are using WSL then you probably already have it. Enter your WSL terminal and try `git --version`. If you see an answer you have it. If not, run `sudo apt install git`.
 
 ## Python
 
-First, get [uv](https://docs.astral.sh/uv/getting-started/installation/).
+First, get uv. In your Ubuntu terminal run the macOS and Linux command from the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/) (*not* the Windows PowerShell command):
 
-Optional, [install a version of python](https://docs.astral.sh/uv/guides/install-python/). It may be better *not* to do this. You can get the particular version of python you need at the time you create your virtual environment in step two below. 
+```sh
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
 
-Second, [practice setting up a virtual environment](https://docs.astral.sh/uv/guides/install-python/).
+Then close and reopen your terminal and check that `uv --version` works.
 
-If you are in your linux terminal you will use terminal commands such `cd` to navigate to a particular directory and then I recommend making a test directory until you are confident in what you are doing. For example, `cd ~` takes you to your home directory; `mkdir test` creates a directory called "test"; `cd ./test` moves you into your test directory, and finally, `uv venv -p 3.10` will install a virtual environment in the "test" directory (called `.venv` -- you would have to `ls -a` to see that). You will then activate this environment with `source .venv/bin/activate` to make it live, and `deactivate` when you are done. 
+Optional, [install a version of python](https://docs.astral.sh/uv/guides/install-python/). It may be better *not* to do this. You can get the particular version of python you need at the time you create your virtual environment in step two below.
 
-Third, [install some packages](https://docs.astral.sh/uv/pip/packages/). *After* having created the virtual environment and activated it. 
+Second, [practice setting up a virtual environment](https://docs.astral.sh/uv/pip/environments/).
 
+If you are in your linux terminal you will use terminal commands such `cd` to navigate to a particular directory and then I recommend making a test directory until you are confident in what you are doing. For example, `cd ~` takes you to your home directory; `mkdir test` creates a directory called "test"; `cd ./test` moves you into your test directory, and finally, `uv venv --python 3.11` will create a virtual environment in the "test" directory (called `.venv` -- you would have to `ls -a` to see that). You will then activate this environment with `source .venv/bin/activate` to make it live, and `deactivate` when you are done.
+
+Third, [install some packages](https://docs.astral.sh/uv/pip/packages/) with `uv pip install <package-name>`. Do this *after* having created the virtual environment and activated it. Note that it is `uv pip install`, not plain `pip install`: environments made by uv do not contain `pip`.
+
+See @sec-venv-appendix for more.
+
+## R
+
+Install R in Ubuntu, not Windows, using CRAN's [instructions for Ubuntu](https://cran.r-project.org/bin/linux/ubuntu/). Copy the lines from the "User" tab into your Ubuntu terminal one at a time. Check the result with `R --version`.
+
+When you later install R packages you may see error messages telling you that you are missing some Ubuntu packages. Typically the message names the package you need. Install it with `sudo apt install <packagename>`.
+
+## Quarto
+
+Quarto also needs to be installed in Ubuntu, even if you already have it in Windows. Download it from inside your Ubuntu terminal so the file lands where Ubuntu can see it:
+
+1. Go to the [Quarto download page](https://quarto.org/docs/download/) in your browser. Right-click the download for **Ubuntu/Debian (x86_64)** and copy the link address. (If your laptop has an ARM processor, pick the ARM version instead.)
+2. In your Ubuntu terminal type `wget ` (with a space after it), paste the link, and press enter.
+3. Install it with `sudo apt install ./quarto-*.deb`. The `./` matters.
+4. Check the installation with `quarto --version`.
+
+## LaTeX (for PDF output)
+
+Quarto needs a LaTeX installation to make PDFs. After installing Quarto, run this in your Ubuntu terminal:
+
+```sh
+quarto install tinytex
+```
+
+This installs TinyTeX, the LaTeX distribution Quarto recommends. Quarto will add any extra LaTeX packages a document needs the first time you render it. See the [Quarto PDF engine documentation](https://quarto.org/docs/output-formats/pdf-engine.html) for details.
