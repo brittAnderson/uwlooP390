@@ -6,6 +6,9 @@
   outputs = { self, nixpkgs }:
     let
       system = "x86_64-linux";
+      pkgs = import nixpkgs {
+        inherit system;
+      };
       python = pkgs.python3.withPackages (ps: with ps; [
         numpy matplotlib tkinter jupyter ipykernel scipy
       ]);
@@ -14,14 +17,16 @@
           ggplot2
           knitr
           rmarkdown
+          tidyverse
           ggraph
           pracma
+          palmerpenguins
+          reticulate
         ];
       };
     in {
       devShells.${system}.default = pkgs.mkShell {
         packages = [
-          (
           pkgs.gnuplot
           python
           renv
