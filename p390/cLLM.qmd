@@ -69,6 +69,8 @@ What are the mechanics we need for this? We need our model to accept input and g
 
 It is also a useful transitional step to work incrementally. First, maybe try to set up an interface to allow someone to talk to the model via a web interface. Then you might be able to figure out how to use [GET and POST](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods) from PHP to communicate between two web servers. There are definitely better ways to do that, but it is a fairly direct starting point. If you want an additional challenge perhaps try to use the tool: [curl](https://medium.com/@kevinkoech265/curl-a-deep-dive-into-command-line-data-transfer-8361a85b177d).
 
+I have used a few lines of [PHP](https://www.php.net/) to run several experiment protocols from a single web server. It wasn't elegant, but it worked, and the GET and POST requests behind it are worth learning about. [Flask](https://flask.palletsprojects.com/) lets you do the same in Python, and [JATOS](https://www.jatos.org/) is a ready-made tool for hosting real studies. Don't collect real participant data with a homemade script until someone has checked its security.
+
 
 ### Why Might You Want To Do This?
 
