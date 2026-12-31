@@ -68,8 +68,16 @@ In this section we will look at tools for two important functions related to ref
 
   Sign up and try your free search. 
 
-- [Research Rabbit](https://www.researchrabbit.ai/)
-  To be added.
+- [Inciteful](https://incitefulmed.com/academic/)
+
+  Tools like this one turn the citations around a paper into a picture. You give it one "seed" paper and it shows you the papers that cite it, the papers it cites, and papers that are connected to it in less obvious ways. Inciteful is free, needs no account, and is built on the open citation data of OpenAlex (above). [Research Rabbit](https://www.researchrabbit.ai/), a student recommendation, does something similar with a slicker interface, but you will need to sign up. These tools are good for *discovery*. Your record of what you have read and will cite should still be a plain-text `.bib` file.
+
+  Try it. Seed it with my paper "There is no such thing as attention" (doi: 10.3389/fpsyg.2011.00246).
+
+  1. Which of the suggested papers would you actually read next, and why?
+  2. Name a paper or topic you would expect to be in the network that isn't. Why might the tool miss it? What does a citation link tell you, and what doesn't it?
+  3. Can you tell from the graph which papers agree with me and which disagree?
+  4. Export one paper as BibTeX. Check the entry by eye against the paper itself (authors, year, title, journal, doi), fix anything that is wrong, and add it to a `.bib` file.
 
 ### More on Citation Management
 
