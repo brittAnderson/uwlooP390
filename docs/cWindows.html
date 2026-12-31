@@ -2,23 +2,64 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Appendix B — Windows Specific Advice – P390</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -34,15 +75,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./cOSX.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-29987c632d9c708eba81ba88d1291502.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-52dcfbdb5451ca19429dcdbbac3ad4c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f2ba55248023b1bb1638482137defb27.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208803fe026481d9e9488a27b706be6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -74,17 +115,17 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cOSX.html">Appendices</a></li><li class="breadcrumb-item"><a href="./cWindows.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Windows Specific Advice</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cOSX.html">Appendices</a></li><li class="breadcrumb-item"><a href="./cWindows.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Windows Specific Advice</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -95,10 +136,8 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">P390</a> 
     </div>
@@ -226,13 +265,10 @@ ul.task-list li input[type="checkbox"] {
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./cOSX.html" class="sidebar-item-text sidebar-link">
@@ -248,7 +284,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python-venv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python Virtual Environments</span></span></a>
   </div>
 </li>
       </ul>
@@ -259,7 +295,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -268,18 +304,22 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#windows-subsystem-for-linux" id="toc-windows-subsystem-for-linux" class="nav-link" data-scroll-target="#windows-subsystem-for-linux"><span class="header-section-number">B.3</span> Windows Subsystem for Linux</a>
   <ul class="collapse">
   <li><a href="#make-sure-you-are-on-windows-10-or-11-and-that-you-are-updated." id="toc-make-sure-you-are-on-windows-10-or-11-and-that-you-are-updated." class="nav-link" data-scroll-target="#make-sure-you-are-on-windows-10-or-11-and-that-you-are-updated."><span class="header-section-number">B.3.1</span> Make sure you are on Windows 10 or 11 and that you are updated.</a></li>
-  <li><a href="#then-follow-the-instructions-per-microsoft." id="toc-then-follow-the-instructions-per-microsoft." class="nav-link" data-scroll-target="#then-follow-the-instructions-per-microsoft."><span class="header-section-number">B.3.2</span> Then follow the instructions per microsoft.</a></li>
+  <li><a href="#install-wsl-and-ubuntu" id="toc-install-wsl-and-ubuntu" class="nav-link" data-scroll-target="#install-wsl-and-ubuntu"><span class="header-section-number">B.3.2</span> Install WSL and Ubuntu</a></li>
+  <li><a href="#keep-ubuntu-up-to-date" id="toc-keep-ubuntu-up-to-date" class="nav-link" data-scroll-target="#keep-ubuntu-up-to-date"><span class="header-section-number">B.3.3</span> Keep Ubuntu up to date</a></li>
   </ul></li>
   <li><a href="#vscode" id="toc-vscode" class="nav-link" data-scroll-target="#vscode"><span class="header-section-number">B.4</span> VSCode</a></li>
   <li><a href="#git" id="toc-git" class="nav-link" data-scroll-target="#git"><span class="header-section-number">B.5</span> Git</a></li>
   <li><a href="#python" id="toc-python" class="nav-link" data-scroll-target="#python"><span class="header-section-number">B.6</span> Python</a></li>
+  <li><a href="#r" id="toc-r" class="nav-link" data-scroll-target="#r"><span class="header-section-number">B.7</span> R</a></li>
+  <li><a href="#quarto" id="toc-quarto" class="nav-link" data-scroll-target="#quarto"><span class="header-section-number">B.8</span> Quarto</a></li>
+  <li><a href="#latex-for-pdf-output" id="toc-latex-for-pdf-output" class="nav-link" data-scroll-target="#latex-for-pdf-output"><span class="header-section-number">B.9</span> LaTeX (for PDF output)</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cOSX.html">Appendices</a></li><li class="breadcrumb-item"><a href="./cWindows.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Windows Specific Advice</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cOSX.html">Appendices</a></li><li class="breadcrumb-item"><a href="./cWindows.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Windows Specific Advice</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Appendix B — Windows Specific Advice</h1>
 </div>
@@ -306,36 +346,79 @@ ul.task-list li input[type="checkbox"] {
 <section id="context" class="level2" data-number="B.2">
 <h2 data-number="B.2" class="anchored" data-anchor-id="context"><span class="header-section-number">B.2</span> Context</h2>
 <p>Windows is a very locked down system. Developing applications for windows using only windows tools can be limiting. You don’t know what you will want to do in the future. By using a linux style system with linux inflected tools you will be learning general methods that will broaden what you can do in the future, but living in two worlds can be tricky and you will need to keep straight when you are in windows proper and when you are in the subsystem for linux.</p>
+<p>A rule of thumb for this course: after WSL is installed, every command in these notes is typed in your <strong>Ubuntu terminal</strong>, not in PowerShell or the Windows Command Prompt. When an installation page offers both a Windows command and a Linux command, use the Linux one.</p>
 </section>
 <section id="windows-subsystem-for-linux" class="level2" data-number="B.3">
 <h2 data-number="B.3" class="anchored" data-anchor-id="windows-subsystem-for-linux"><span class="header-section-number">B.3</span> Windows Subsystem for Linux</h2>
-<p>This is a relatively new feature for the Windows operating system that lets you install a linux virtual machine inside your current Windows distribution. You can thus “use” linux while still running windows. You can use it just for terminal commands or you can run some visual applications as well.</p>
+<p>The Windows Subsystem for Linux (WSL) lets you run a Linux system inside Windows. You can thus “use” linux while still running windows. You can use it just for terminal commands or you can run some visual applications as well.</p>
 <section id="make-sure-you-are-on-windows-10-or-11-and-that-you-are-updated." class="level3" data-number="B.3.1">
 <h3 data-number="B.3.1" class="anchored" data-anchor-id="make-sure-you-are-on-windows-10-or-11-and-that-you-are-updated."><span class="header-section-number">B.3.1</span> Make sure you are on Windows 10 or 11 and that you are updated.</h3>
-<p>There will be two steps to this process. First you will install windows subsystem for linux, usually just called WSL. This will be easier if you have the <a href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.5">windows power shell</a> available.</p>
-<p>Once you have installed WSL you will then install a linux distribution. Since ubuntu is one of the most common and best documented of the linux distributions that is the distribution I suggest you start with. You will use power shell to get wsl and ubuntu installed. After having done that you will primarily use the linux terminal that you have installed. This can be launched via you applications. Just look for Ubuntu.</p>
+<p>WSL needs Windows 11, or Windows 10 version 2004 (build 19041) or newer. Note that Microsoft ended support for Windows 10 in October 2025, so if you can upgrade to Windows 11 you should.</p>
 </section>
-<section id="then-follow-the-instructions-per-microsoft." class="level3" data-number="B.3.2">
-<h3 data-number="B.3.2" class="anchored" data-anchor-id="then-follow-the-instructions-per-microsoft."><span class="header-section-number">B.3.2</span> Then follow the instructions per <a href="https://learn.microsoft.com/en-us/windows/wsl/install">microsoft</a>.</h3>
+<section id="install-wsl-and-ubuntu" class="level3" data-number="B.3.2">
+<h3 data-number="B.3.2" class="anchored" data-anchor-id="install-wsl-and-ubuntu"><span class="header-section-number">B.3.2</span> Install WSL and Ubuntu</h3>
+<p>The full instructions are on <a href="https://learn.microsoft.com/en-us/windows/wsl/install">Microsoft’s WSL install page</a>. In short:</p>
+<ol type="1">
+<li>Open PowerShell as an administrator: search for PowerShell in the Start menu, right-click it, and choose “Run as administrator”. The PowerShell that comes with Windows is all you need.</li>
+<li>Type <code>wsl --install</code> and press enter. This installs WSL and the Ubuntu distribution of Linux. Ubuntu is one of the most common and best documented of the linux distributions, so it is the one I suggest you use.</li>
+<li>Restart your computer when it finishes.</li>
+<li>Ubuntu will open and ask you to create a Linux username and password. These are separate from your Windows login. <strong>Write the password down.</strong> You will need it every time you run a command starting with <code>sudo</code>. When you type it nothing will appear on the screen; that is normal.</li>
+</ol>
+<p>After that you will primarily use the linux terminal that you have installed. You can launch it from your applications. Just look for Ubuntu.</p>
+</section>
+<section id="keep-ubuntu-up-to-date" class="level3" data-number="B.3.3">
+<h3 data-number="B.3.3" class="anchored" data-anchor-id="keep-ubuntu-up-to-date"><span class="header-section-number">B.3.3</span> Keep Ubuntu up to date</h3>
+<p>In your Ubuntu terminal run the following now, and again from time to time:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt upgrade</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 </section>
 <section id="vscode" class="level2" data-number="B.4">
 <h2 data-number="B.4" class="anchored" data-anchor-id="vscode"><span class="header-section-number">B.4</span> VSCode</h2>
-<p>This is an integrated development environment for numeous coding languages including the three file types that we will focus on: .qmd, .py, and .r files.</p>
-<p>Downloading it and having it play nice with your linux environment requires special care. Make sure you follow instructions specifically related to wsl. Usually you will install the Windows VS Code application, but when you go to “launch” it for files that will be stored in your linux land you will use your <em>linux</em> terminal with the command <code>code .</code>. Don’t forget the period. That should start it from your home directory in linux land.</p>
-<p><a href="https://code.visualstudio.com/download">Install</a></p>
+<p>This is an integrated development environment for numerous coding languages including the three file types that we will focus on: .qmd, .py, and .r files.</p>
+<p>Downloading it and having it play nice with your linux environment requires special care. See <a href="https://code.visualstudio.com/docs/remote/wsl">VS Code’s WSL instructions</a>. The key steps are:</p>
+<ol type="1">
+<li><a href="https://code.visualstudio.com/download">Install</a> the <em>Windows</em> VS Code application. When the installer asks, keep the “Add to PATH” option checked.</li>
+<li>In VS Code install the <strong>WSL</strong> extension (published by Microsoft).</li>
+<li>To work on files that are stored in your linux land, open your <em>linux</em> terminal, <code>cd</code> to the folder you want to work in, and type <code>code .</code>. Don’t forget the period: it means “this folder”. VS Code will open on that folder, and you should see “WSL: Ubuntu” in the bottom-left corner of the window. If <code>code</code> is not found, close and reopen the Ubuntu terminal.</li>
+</ol>
+<p>Always start VS Code this way when working on course material. That way VS Code sees the R, Python and Quarto installed in Ubuntu rather than any copies installed in Windows.</p>
 </section>
 <section id="git" class="level2" data-number="B.5">
 <h2 data-number="B.5" class="anchored" data-anchor-id="git"><span class="header-section-number">B.5</span> Git</h2>
-<p>If you are using WSL then you probably already have it. Enter you WSL terminal and try <code>git --version</code>. If you see an answer you have it. If you don’t want to use WSL you can <a href="https://git-scm.com/install/windows">install</a> it for Windows directly.</p>
+<p>If you are using WSL then you probably already have it. Enter your WSL terminal and try <code>git --version</code>. If you see an answer you have it. If not, run <code>sudo apt install git</code>.</p>
 </section>
 <section id="python" class="level2" data-number="B.6">
 <h2 data-number="B.6" class="anchored" data-anchor-id="python"><span class="header-section-number">B.6</span> Python</h2>
-<p>First, get <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>.</p>
+<p>First, get uv. In your Ubuntu terminal run the macOS and Linux command from the <a href="https://docs.astral.sh/uv/getting-started/installation/">uv installation page</a> (<em>not</em> the Windows PowerShell command):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-LsSf</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Then close and reopen your terminal and check that <code>uv --version</code> works.</p>
 <p>Optional, <a href="https://docs.astral.sh/uv/guides/install-python/">install a version of python</a>. It may be better <em>not</em> to do this. You can get the particular version of python you need at the time you create your virtual environment in step two below.</p>
-<p>Second, <a href="https://docs.astral.sh/uv/guides/install-python/">practice setting up a virtual environment</a>.</p>
-<p>If you are in your linux terminal you will use terminal commands such <code>cd</code> to navigate to a particular directory and then I recommend making a test directory until you are confident in what you are doing. For example, <code>cd ~</code> takes you to your home directory; <code>mkdir test</code> creates a directory called “test”; <code>cd ./test</code> moves you into your test directory, and finally, <code>uv venv -p 3.10</code> will install a virtual environment in the “test” directory (called <code>.venv</code> – you would have to <code>ls -a</code> to see that). You will then activate this environment with <code>source .venv/bin/activate</code> to make it live, and <code>deactivate</code> when you are done.</p>
-<p>Third, <a href="https://docs.astral.sh/uv/pip/packages/">install some packages</a>. <em>After</em> having created the virtual environment and activated it.</p>
+<p>Second, <a href="https://docs.astral.sh/uv/pip/environments/">practice setting up a virtual environment</a>.</p>
+<p>If you are in your linux terminal you will use terminal commands such <code>cd</code> to navigate to a particular directory and then I recommend making a test directory until you are confident in what you are doing. For example, <code>cd ~</code> takes you to your home directory; <code>mkdir test</code> creates a directory called “test”; <code>cd ./test</code> moves you into your test directory, and finally, <code>uv venv --python 3.11</code> will create a virtual environment in the “test” directory (called <code>.venv</code> – you would have to <code>ls -a</code> to see that). You will then activate this environment with <code>source .venv/bin/activate</code> to make it live, and <code>deactivate</code> when you are done.</p>
+<p>Third, <a href="https://docs.astral.sh/uv/pip/packages/">install some packages</a> with <code>uv pip install &lt;package-name&gt;</code>. Do this <em>after</em> having created the virtual environment and activated it. Note that it is <code>uv pip install</code>, not plain <code>pip install</code>: environments made by uv do not contain <code>pip</code>.</p>
+<p>See <a href="python-venv.html" class="quarto-xref"><span>Appendix C</span></a> for more.</p>
+</section>
+<section id="r" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="r"><span class="header-section-number">B.7</span> R</h2>
+<p>Install R in Ubuntu, not Windows, using CRAN’s <a href="https://cran.r-project.org/bin/linux/ubuntu/">instructions for Ubuntu</a>. Copy the lines from the “User” tab into your Ubuntu terminal one at a time. Check the result with <code>R --version</code>.</p>
+<p>When you later install R packages you may see error messages telling you that you are missing some Ubuntu packages. Typically the message names the package you need. Install it with <code>sudo apt install &lt;packagename&gt;</code>.</p>
+</section>
+<section id="quarto" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="quarto"><span class="header-section-number">B.8</span> Quarto</h2>
+<p>Quarto also needs to be installed in Ubuntu, even if you already have it in Windows. Download it from inside your Ubuntu terminal so the file lands where Ubuntu can see it:</p>
+<ol type="1">
+<li>Go to the <a href="https://quarto.org/docs/download/">Quarto download page</a> in your browser. Right-click the download for <strong>Ubuntu/Debian (x86_64)</strong> and copy the link address. (If your laptop has an ARM processor, pick the ARM version instead.)</li>
+<li>In your Ubuntu terminal type <code>wget</code> (with a space after it), paste the link, and press enter.</li>
+<li>Install it with <code>sudo apt install ./quarto-*.deb</code>. The <code>./</code> matters.</li>
+<li>Check the installation with <code>quarto --version</code>.</li>
+</ol>
+</section>
+<section id="latex-for-pdf-output" class="level2" data-number="B.9">
+<h2 data-number="B.9" class="anchored" data-anchor-id="latex-for-pdf-output"><span class="header-section-number">B.9</span> LaTeX (for PDF output)</h2>
+<p>Quarto needs a LaTeX installation to make PDFs. After installing Quarto, run this in your Ubuntu terminal:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> install tinytex</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This installs TinyTeX, the LaTeX distribution Quarto recommends. Quarto will add any extra LaTeX packages a document needs the first time you render it. See the <a href="https://quarto.org/docs/output-formats/pdf-engine.html">Quarto PDF engine documentation</a> for details.</p>
 
 
 </section>
@@ -419,7 +502,8 @@ ul.task-list li input[type="checkbox"] {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -428,8 +512,69 @@ ul.task-list li input[type="checkbox"] {
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -443,6 +588,7 @@ ul.task-list li input[type="checkbox"] {
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -605,44 +751,54 @@ ul.task-list li input[type="checkbox"] {
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -741,15 +897,18 @@ ul.task-list li input[type="checkbox"] {
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./cOSX.html" class="pagination-link" aria-label="Mac Related Instructions">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Mac Related Instructions</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./python-venv.html" class="pagination-link" aria-label="Python">
-        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./python-venv.html" class="pagination-link" aria-label="Python Virtual Environments">
+        <span class="nav-page-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python Virtual Environments</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

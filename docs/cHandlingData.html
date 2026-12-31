@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.25">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>10&nbsp; Handling Experimental Data – P390</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,15 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./cPython.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-29987c632d9c708eba81ba88d1291502.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-52dcfbdb5451ca19429dcdbbac3ad4c1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f2ba55248023b1bb1638482137defb27.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e208803fe026481d9e9488a27b706be6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -109,17 +115,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cHandlingData.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Handling Experimental Data</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./cHandlingData.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Handling Experimental Data</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -130,10 +136,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
-      <a href="./index.html" class="sidebar-logo-link">
-      </a>
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">P390</a> 
     </div>
@@ -261,13 +265,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./cOSX.html" class="sidebar-item-text sidebar-link">
@@ -283,7 +284,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./python-venv.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python</span></span></a>
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Python Virtual Environments</span></span></a>
   </div>
 </li>
       </ul>
@@ -294,7 +295,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
@@ -349,7 +350,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -398,7 +399,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="10.2" class="anchored" data-anchor-id="the-brittle-way"><span class="header-section-number">10.2</span> The Brittle Way</h2>
 <p>A frequent and useful way to store small datafiles is as a <em>CSV</em> file. CSV stands for comma separated values. Each entry is separated by a comma from the next one, and the row of data is built up until the end when a newline (often indicated as <code>\n</code>) marks the end of one row and the return to the beginning of the next. However, there is a right way and a naive, or brittle way, to do this.</p>
 <p>Suppose you want to save a single trial as a line in a text file. You could just manually construct this in your code like so:</p>
-<div id="588f90da" class="cell" data-execution_count="1">
+<div id="30fb327b" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>participant_id <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">22</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>side <span class="op">=</span> <span class="st">"left"</span></span>
@@ -435,7 +436,7 @@ Note
 <p>What are all those <code>str</code> calls doing? Why might that be inconvenient?</p>
 </div>
 </div>
-<div id="5ebbf32c" class="cell" data-execution_count="2">
+<div id="5eca7236" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Forgot the comma after age - silent bug</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>broken_line <span class="op">=</span> <span class="bu">str</span>(participant_id) <span class="op">+</span> <span class="st">","</span> <span class="op">+</span> <span class="bu">str</span>(age) <span class="op">+</span> side <span class="op">+</span> <span class="st">","</span> <span class="op">+</span> cue <span class="op">+</span> <span class="st">","</span> <span class="op">+</span> <span class="bu">str</span>(valid) <span class="op">+</span> <span class="st">","</span> <span class="op">+</span> <span class="bu">str</span>(correct) <span class="op">+</span> <span class="st">","</span> <span class="op">+</span> <span class="bu">str</span>(rt)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(broken_line)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -448,7 +449,7 @@ Note
 <section id="dictionaries" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="dictionaries"><span class="header-section-number">10.3</span> Dictionaries</h2>
 <p>A dictionary stores data as key-value pairs. The keys are names (strings), and the values can be anything. This maps naturally onto experimental data where each variable has a name.</p>
-<div id="19e23dca" class="cell" data-execution_count="3">
+<div id="4247f201" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>trial <span class="op">=</span> {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"participant_id"</span>: <span class="dv">1</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"age"</span>: <span class="dv">22</span>,</span>
@@ -467,7 +468,7 @@ Note
 </div>
 </div>
 <p>A single trial is one dictionary. Multiple trials are a list of dictionaries:</p>
-<div id="ea4fd4b9" class="cell" data-execution_count="4">
+<div id="d775bc7f" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"participant_id"</span>: <span class="dv">1</span>, <span class="st">"age"</span>: <span class="dv">22</span>, <span class="st">"side"</span>: <span class="st">"left"</span>, <span class="st">"cue"</span>: <span class="st">"left"</span>, <span class="st">"valid"</span>: <span class="va">True</span>, <span class="st">"correct"</span>: <span class="va">True</span>, <span class="st">"rt"</span>: <span class="fl">342.7</span>},</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"participant_id"</span>: <span class="dv">1</span>, <span class="st">"age"</span>: <span class="dv">22</span>, <span class="st">"side"</span>: <span class="st">"right"</span>, <span class="st">"cue"</span>: <span class="st">"left"</span>, <span class="st">"valid"</span>: <span class="va">False</span>, <span class="st">"correct"</span>: <span class="va">True</span>, <span class="st">"rt"</span>: <span class="fl">412.3</span>},</span>
@@ -485,7 +486,7 @@ Note
 <h3 data-number="10.3.1" class="anchored" data-anchor-id="filtering-data"><span class="header-section-number">10.3.1</span> Filtering Data</h3>
 <p><em>List comprehensions</em> are a nice features of many programming languages, including python. The basic syntax is square brackets with a declared variable, a source for generating it and optionally some tests. For example, you could create a list of even numbers by testing a range of numbers. <code>[x for x in range(12) if (x%2 == 0)]</code></p>
 <p>You can use list comprehensions to filter:</p>
-<div id="06908660" class="cell" data-execution_count="5">
+<div id="f1911dac" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get all RTs from valid trials</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>valid_rts <span class="op">=</span> [t[<span class="st">"rt"</span>] <span class="cf">for</span> t <span class="kw">in</span> trials <span class="cf">if</span> t[<span class="st">"valid"</span>] <span class="op">==</span> <span class="va">True</span>]</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(valid_rts)</span>
@@ -502,7 +503,7 @@ Note
 <section id="practice-dictionaries" class="level3" data-number="10.3.2">
 <h3 data-number="10.3.2" class="anchored" data-anchor-id="practice-dictionaries"><span class="header-section-number">10.3.2</span> Practice: Dictionaries</h3>
 <p>Test your understanding of dictionaries by computing the mean RT for correct trials only.</p>
-<div id="0cf90185" class="cell" data-execution_count="6">
+<div id="aab71644" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>correct_rts <span class="op">=</span> [t[<span class="st">"rt"</span>] <span class="cf">for</span> t <span class="kw">in</span> trials <span class="cf">if</span> t[<span class="st">"correct"</span>] <span class="op">==</span> <span class="va">True</span>]</span>
@@ -519,7 +520,7 @@ Note
 <section id="writing-csv" class="level3" data-number="10.4.1">
 <h3 data-number="10.4.1" class="anchored" data-anchor-id="writing-csv"><span class="header-section-number">10.4.1</span> Writing CSV</h3>
 <p>The <code>DictWriter</code> class takes a list of dictionaries and writes them to a file. You specify the column names (fieldnames), and it handles the rest:</p>
-<div id="7e52b018" class="cell" data-execution_count="7">
+<div id="45d02eb1" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [</span>
@@ -537,12 +538,12 @@ Note
 <span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>    writer.writerows(trials)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Notice: no string concatenation, no manual commas, no <code>str()</code> calls. The module handles all of it. If you add a column, you add it to the dictionary and the fieldnames list—done.</p>
-<p>In the examples above you have been writing and reading from files. Python has some nice, simple ways for handling files. Files are dealt with by something called a handler. You use open to create or open a file. When you do this there are some required fields, such as the name of the file, and the mode (read, write, both) that you want the file dealth with. Then it is customary to give it a temporary name you can use to refer to this handler. You will often see “f”, but you can use anything, e.g.&nbsp;<code>posner_data_f</code> might help you keep track of what this handle points to.</p>
+<p>In the examples above you have been writing and reading from files. Python has some nice, simple ways for handling files. Files are dealt with by something called a handler. You use open to create or open a file. When you do this there are some required fields, such as the name of the file, and the mode (read, write, both) that you want the file dealt with. Then it is customary to give it a temporary name you can use to refer to this handler. You will often see “f”, but you can use anything, e.g.&nbsp;<code>posner_data_f</code> might help you keep track of what this handle points to.</p>
 </section>
 <section id="reading-csv" class="level3" data-number="10.4.2">
 <h3 data-number="10.4.2" class="anchored" data-anchor-id="reading-csv"><span class="header-section-number">10.4.2</span> Reading CSV</h3>
 <p>Reading is just as clean:</p>
-<div id="96580b2f" class="cell" data-execution_count="8">
+<div id="e90ce8e6" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"posner_data.csv"</span>, <span class="st">"r"</span>) <span class="im">as</span> f:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    reader <span class="op">=</span> csv.DictReader(f)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    loaded_trials <span class="op">=</span> <span class="bu">list</span>(reader)</span>
@@ -563,7 +564,7 @@ Warning
 </div>
 <div class="callout-body-container callout-body">
 <p>Notice that everything comes back as strings. CSV has no type information. The <code>"342.7"</code> is now the string <code>"342.7"</code>, not the float <code>342.7</code>. You must convert:</p>
-<div id="790918fa" class="cell" data-execution_count="9">
+<div id="1509b7d0" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> trial <span class="kw">in</span> loaded_trials:</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    trial[<span class="st">"rt"</span>] <span class="op">=</span> <span class="bu">float</span>(trial[<span class="st">"rt"</span>])</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    trial[<span class="st">"age"</span>] <span class="op">=</span> <span class="bu">int</span>(trial[<span class="st">"age"</span>])</span>
@@ -584,7 +585,7 @@ Warning
 <section id="practice-csv" class="level3" data-number="10.4.3">
 <h3 data-number="10.4.3" class="anchored" data-anchor-id="practice-csv"><span class="header-section-number">10.4.3</span> Practice: CSV</h3>
 <p>Test your understanding of CSV by adding a new column called <code>trial_number</code> to each trial (1, 2, 3, 4) and writing a new CSV file.</p>
-<div id="43c1dfd3" class="cell" data-execution_count="10">
+<div id="f23acc5e" class="cell" data-execution_count="10">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, trial <span class="kw">in</span> <span class="bu">enumerate</span>(trials):</span>
@@ -604,7 +605,7 @@ Warning
 <h2 data-number="10.5" class="anchored" data-anchor-id="json"><span class="header-section-number">10.5</span> JSON</h2>
 <p>JSON (JavaScript Object Notation) is a text format that looks almost identical to Python dictionaries and lists. It has become the standard for web data, configuration files, and APIs.</p>
 <p>The <code>json</code> module is in the standard library.</p>
-<div id="a6c475af" class="cell" data-execution_count="11">
+<div id="6395be59" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [</span>
@@ -631,7 +632,7 @@ Warning
 <section id="when-to-use-json-over-csv" class="level3" data-number="10.5.1">
 <h3 data-number="10.5.1" class="anchored" data-anchor-id="when-to-use-json-over-csv"><span class="header-section-number">10.5.1</span> When to Use JSON Over CSV</h3>
 <p>JSON handles nested data naturally. Suppose you want to store metadata about the experiment alongside the trials:</p>
-<div id="6eb8a596" class="cell" data-execution_count="12">
+<div id="78877fbb" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>experiment <span class="op">=</span> {</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"experiment_name"</span>: <span class="st">"Posner Cueing Task"</span>,</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"date"</span>: <span class="st">"2024-01-15"</span>,</span>
@@ -655,7 +656,7 @@ Warning
 <section id="practice-json" class="level3" data-number="10.5.2">
 <h3 data-number="10.5.2" class="anchored" data-anchor-id="practice-json"><span class="header-section-number">10.5.2</span> Practice: JSON</h3>
 <p>Test your understanding of JSON by loading the experiment file and printing only the stimulus duration.</p>
-<div id="217544ba" class="cell" data-execution_count="13">
+<div id="6c8c4b8f" class="cell" data-execution_count="13">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"experiment_full.json"</span>, <span class="st">"r"</span>) <span class="im">as</span> f:</span>
@@ -669,7 +670,7 @@ Warning
 <section id="pickle" class="level2" data-number="10.6">
 <h2 data-number="10.6" class="anchored" data-anchor-id="pickle"><span class="header-section-number">10.6</span> Pickle</h2>
 <p>Pickle serializes Python objects to bytes. You can save nearly any Python object—lists, dictionaries, custom classes, even functions—and load them back exactly as they were.</p>
-<div id="a3a387e2" class="cell" data-execution_count="14">
+<div id="d7b6e0c8" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pickle</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [</span>
@@ -721,7 +722,7 @@ Warning
 <section id="practice-pickle" class="level3" data-number="10.6.3">
 <h3 data-number="10.6.3" class="anchored" data-anchor-id="practice-pickle"><span class="header-section-number">10.6.3</span> Practice: Pickle</h3>
 <p>Test your understanding of pickle by saving the <code>experiment</code> dictionary from the JSON section to a pickle file, then loading it back and verifying the experimenter name.</p>
-<div id="af09e150" class="cell" data-execution_count="15">
+<div id="c680ab92" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>experiment <span class="op">=</span> {</span>
@@ -752,6 +753,9 @@ Warning
 </section>
 <section id="sqlite" class="level2" data-number="10.7">
 <h2 data-number="10.7" class="anchored" data-anchor-id="sqlite"><span class="header-section-number">10.7</span> SQLite</h2>
+<!-- Note to self: add in some material for the SQL Murder Mystery game -->
+<!-- https://mystery.knightlab.com/walkthrough.html -->
+<!-- https://mystery.knightlab.com/ -->
 <p>As datasets grow, the approaches above start to strain. Loading a million-row CSV into memory as a list of dictionaries is slow and wasteful. What if you only need the data from participant 47? You still have to load everything.</p>
 <p>Databases solve this problem. They store data on disk in a format optimized for queries. You ask for what you need, and only that data is loaded.</p>
 <p>SQLite is a database that:</p>
@@ -764,7 +768,7 @@ Warning
 <section id="creating-a-database-and-table" class="level3" data-number="10.7.1">
 <h3 data-number="10.7.1" class="anchored" data-anchor-id="creating-a-database-and-table"><span class="header-section-number">10.7.1</span> Creating a Database and Table</h3>
 <p>A database contains tables. A table is like a CSV file with a defined structure called a schema. The schema specifies column names and types.</p>
-<div id="966492bc" class="cell" data-execution_count="16">
+<div id="b10eae44" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Connect to database (creates file if it doesn't exist)</span></span>
@@ -798,7 +802,7 @@ Warning
 </section>
 <section id="inserting-data" class="level3" data-number="10.7.2">
 <h3 data-number="10.7.2" class="anchored" data-anchor-id="inserting-data"><span class="header-section-number">10.7.2</span> Inserting Data</h3>
-<div id="c0ea8cd2" class="cell" data-execution_count="17">
+<div id="b49d1e4c" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>trials <span class="op">=</span> [</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span>, <span class="dv">22</span>, <span class="st">"left"</span>, <span class="st">"left"</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">342.7</span>),</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span>, <span class="dv">22</span>, <span class="st">"right"</span>, <span class="st">"left"</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="fl">412.3</span>),</span>
@@ -833,24 +837,24 @@ Warning
 <section id="querying-data" class="level3" data-number="10.7.3">
 <h3 data-number="10.7.3" class="anchored" data-anchor-id="querying-data"><span class="header-section-number">10.7.3</span> Querying Data</h3>
 <p>SQL lets you ask specific questions without loading everything:</p>
-<div id="4cc9b28b" class="cell" data-execution_count="18">
+<div id="087d0aef" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get all trials</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>cursor.execute(<span class="st">"SELECT * FROM trials"</span>)</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cursor.fetchall())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[(1, 1, 22, 'left', 'left', 1, 1, 342.7), (2, 1, 22, 'right', 'left', 0, 1, 412.3), (3, 1, 22, 'left', 'right', 0, 0, 523.1), (4, 2, 19, 'left', 'left', 1, 1, 298.4), (5, 2, 19, 'right', 'right', 1, 1, 287.2), (6, 2, 19, 'left', 'right', 0, 1, 445.6), (7, 1, 22, 'left', 'left', 1, 1, 342.7), (8, 1, 22, 'right', 'left', 0, 1, 412.3), (9, 1, 22, 'left', 'right', 0, 0, 523.1), (10, 2, 19, 'left', 'left', 1, 1, 298.4), (11, 2, 19, 'right', 'right', 1, 1, 287.2), (12, 2, 19, 'left', 'right', 0, 1, 445.6), (13, 1, 22, 'left', 'left', 1, 1, 342.7), (14, 1, 22, 'right', 'left', 0, 1, 412.3), (15, 1, 22, 'left', 'right', 0, 0, 523.1), (16, 2, 19, 'left', 'left', 1, 1, 298.4), (17, 2, 19, 'right', 'right', 1, 1, 287.2), (18, 2, 19, 'left', 'right', 0, 1, 445.6), (19, 1, 22, 'left', 'left', 1, 1, 342.7), (20, 1, 22, 'right', 'left', 0, 1, 412.3), (21, 1, 22, 'left', 'right', 0, 0, 523.1), (22, 2, 19, 'left', 'left', 1, 1, 298.4), (23, 2, 19, 'right', 'right', 1, 1, 287.2), (24, 2, 19, 'left', 'right', 0, 1, 445.6), (25, 1, 22, 'left', 'left', 1, 1, 342.7), (26, 1, 22, 'right', 'left', 0, 1, 412.3), (27, 1, 22, 'left', 'right', 0, 0, 523.1), (28, 2, 19, 'left', 'left', 1, 1, 298.4), (29, 2, 19, 'right', 'right', 1, 1, 287.2), (30, 2, 19, 'left', 'right', 0, 1, 445.6), (31, 1, 22, 'left', 'left', 1, 1, 342.7), (32, 1, 22, 'right', 'left', 0, 1, 412.3), (33, 1, 22, 'left', 'right', 0, 0, 523.1), (34, 2, 19, 'left', 'left', 1, 1, 298.4), (35, 2, 19, 'right', 'right', 1, 1, 287.2), (36, 2, 19, 'left', 'right', 0, 1, 445.6), (37, 1, 22, 'left', 'left', 1, 1, 342.7), (38, 1, 22, 'right', 'left', 0, 1, 412.3), (39, 1, 22, 'left', 'right', 0, 0, 523.1), (40, 2, 19, 'left', 'left', 1, 1, 298.4), (41, 2, 19, 'right', 'right', 1, 1, 287.2), (42, 2, 19, 'left', 'right', 0, 1, 445.6), (43, 1, 22, 'left', 'left', 1, 1, 342.7), (44, 1, 22, 'right', 'left', 0, 1, 412.3), (45, 1, 22, 'left', 'right', 0, 0, 523.1), (46, 2, 19, 'left', 'left', 1, 1, 298.4), (47, 2, 19, 'right', 'right', 1, 1, 287.2), (48, 2, 19, 'left', 'right', 0, 1, 445.6), (49, 1, 22, 'left', 'left', 1, 1, 342.7), (50, 1, 22, 'right', 'left', 0, 1, 412.3), (51, 1, 22, 'left', 'right', 0, 0, 523.1), (52, 2, 19, 'left', 'left', 1, 1, 298.4), (53, 2, 19, 'right', 'right', 1, 1, 287.2), (54, 2, 19, 'left', 'right', 0, 1, 445.6), (55, 1, 22, 'left', 'left', 1, 1, 342.7), (56, 1, 22, 'right', 'left', 0, 1, 412.3), (57, 1, 22, 'left', 'right', 0, 0, 523.1), (58, 2, 19, 'left', 'left', 1, 1, 298.4), (59, 2, 19, 'right', 'right', 1, 1, 287.2), (60, 2, 19, 'left', 'right', 0, 1, 445.6), (61, 1, 22, 'left', 'left', 1, 1, 342.7), (62, 1, 22, 'right', 'left', 0, 1, 412.3), (63, 1, 22, 'left', 'right', 0, 0, 523.1), (64, 2, 19, 'left', 'left', 1, 1, 298.4), (65, 2, 19, 'right', 'right', 1, 1, 287.2), (66, 2, 19, 'left', 'right', 0, 1, 445.6), (67, 1, 22, 'left', 'left', 1, 1, 342.7), (68, 1, 22, 'right', 'left', 0, 1, 412.3), (69, 1, 22, 'left', 'right', 0, 0, 523.1), (70, 2, 19, 'left', 'left', 1, 1, 298.4), (71, 2, 19, 'right', 'right', 1, 1, 287.2), (72, 2, 19, 'left', 'right', 0, 1, 445.6), (73, 1, 22, 'left', 'left', 1, 1, 342.7), (74, 1, 22, 'right', 'left', 0, 1, 412.3), (75, 1, 22, 'left', 'right', 0, 0, 523.1), (76, 2, 19, 'left', 'left', 1, 1, 298.4), (77, 2, 19, 'right', 'right', 1, 1, 287.2), (78, 2, 19, 'left', 'right', 0, 1, 445.6), (79, 1, 22, 'left', 'left', 1, 1, 342.7), (80, 1, 22, 'right', 'left', 0, 1, 412.3), (81, 1, 22, 'left', 'right', 0, 0, 523.1), (82, 2, 19, 'left', 'left', 1, 1, 298.4), (83, 2, 19, 'right', 'right', 1, 1, 287.2), (84, 2, 19, 'left', 'right', 0, 1, 445.6), (85, 1, 22, 'left', 'left', 1, 1, 342.7), (86, 1, 22, 'right', 'left', 0, 1, 412.3), (87, 1, 22, 'left', 'right', 0, 0, 523.1), (88, 2, 19, 'left', 'left', 1, 1, 298.4), (89, 2, 19, 'right', 'right', 1, 1, 287.2), (90, 2, 19, 'left', 'right', 0, 1, 445.6), (91, 1, 22, 'left', 'left', 1, 1, 342.7), (92, 1, 22, 'right', 'left', 0, 1, 412.3), (93, 1, 22, 'left', 'right', 0, 0, 523.1), (94, 2, 19, 'left', 'left', 1, 1, 298.4), (95, 2, 19, 'right', 'right', 1, 1, 287.2), (96, 2, 19, 'left', 'right', 0, 1, 445.6), (97, 1, 22, 'left', 'left', 1, 1, 342.7), (98, 1, 22, 'right', 'left', 0, 1, 412.3), (99, 1, 22, 'left', 'right', 0, 0, 523.1), (100, 2, 19, 'left', 'left', 1, 1, 298.4), (101, 2, 19, 'right', 'right', 1, 1, 287.2), (102, 2, 19, 'left', 'right', 0, 1, 445.6), (103, 1, 22, 'left', 'left', 1, 1, 342.7), (104, 1, 22, 'right', 'left', 0, 1, 412.3), (105, 1, 22, 'left', 'right', 0, 0, 523.1), (106, 2, 19, 'left', 'left', 1, 1, 298.4), (107, 2, 19, 'right', 'right', 1, 1, 287.2), (108, 2, 19, 'left', 'right', 0, 1, 445.6), (109, 1, 22, 'left', 'left', 1, 1, 342.7), (110, 1, 22, 'right', 'left', 0, 1, 412.3), (111, 1, 22, 'left', 'right', 0, 0, 523.1), (112, 2, 19, 'left', 'left', 1, 1, 298.4), (113, 2, 19, 'right', 'right', 1, 1, 287.2), (114, 2, 19, 'left', 'right', 0, 1, 445.6), (115, 1, 22, 'left', 'left', 1, 1, 342.7), (116, 1, 22, 'right', 'left', 0, 1, 412.3), (117, 1, 22, 'left', 'right', 0, 0, 523.1), (118, 2, 19, 'left', 'left', 1, 1, 298.4), (119, 2, 19, 'right', 'right', 1, 1, 287.2), (120, 2, 19, 'left', 'right', 0, 1, 445.6), (121, 1, 22, 'left', 'left', 1, 1, 342.7), (122, 1, 22, 'right', 'left', 0, 1, 412.3), (123, 1, 22, 'left', 'right', 0, 0, 523.1), (124, 2, 19, 'left', 'left', 1, 1, 298.4), (125, 2, 19, 'right', 'right', 1, 1, 287.2), (126, 2, 19, 'left', 'right', 0, 1, 445.6), (127, 1, 22, 'left', 'left', 1, 1, 342.7), (128, 1, 22, 'right', 'left', 0, 1, 412.3), (129, 1, 22, 'left', 'right', 0, 0, 523.1), (130, 2, 19, 'left', 'left', 1, 1, 298.4), (131, 2, 19, 'right', 'right', 1, 1, 287.2), (132, 2, 19, 'left', 'right', 0, 1, 445.6)]</code></pre>
+<pre><code>[(1, 1, 22, 'left', 'left', 1, 1, 342.7), (2, 1, 22, 'right', 'left', 0, 1, 412.3), (3, 1, 22, 'left', 'right', 0, 0, 523.1), (4, 2, 19, 'left', 'left', 1, 1, 298.4), (5, 2, 19, 'right', 'right', 1, 1, 287.2), (6, 2, 19, 'left', 'right', 0, 1, 445.6), (7, 1, 22, 'left', 'left', 1, 1, 342.7), (8, 1, 22, 'right', 'left', 0, 1, 412.3), (9, 1, 22, 'left', 'right', 0, 0, 523.1), (10, 2, 19, 'left', 'left', 1, 1, 298.4), (11, 2, 19, 'right', 'right', 1, 1, 287.2), (12, 2, 19, 'left', 'right', 0, 1, 445.6), (13, 1, 22, 'left', 'left', 1, 1, 342.7), (14, 1, 22, 'right', 'left', 0, 1, 412.3), (15, 1, 22, 'left', 'right', 0, 0, 523.1), (16, 2, 19, 'left', 'left', 1, 1, 298.4), (17, 2, 19, 'right', 'right', 1, 1, 287.2), (18, 2, 19, 'left', 'right', 0, 1, 445.6), (19, 1, 22, 'left', 'left', 1, 1, 342.7), (20, 1, 22, 'right', 'left', 0, 1, 412.3), (21, 1, 22, 'left', 'right', 0, 0, 523.1), (22, 2, 19, 'left', 'left', 1, 1, 298.4), (23, 2, 19, 'right', 'right', 1, 1, 287.2), (24, 2, 19, 'left', 'right', 0, 1, 445.6), (25, 1, 22, 'left', 'left', 1, 1, 342.7), (26, 1, 22, 'right', 'left', 0, 1, 412.3), (27, 1, 22, 'left', 'right', 0, 0, 523.1), (28, 2, 19, 'left', 'left', 1, 1, 298.4), (29, 2, 19, 'right', 'right', 1, 1, 287.2), (30, 2, 19, 'left', 'right', 0, 1, 445.6), (31, 1, 22, 'left', 'left', 1, 1, 342.7), (32, 1, 22, 'right', 'left', 0, 1, 412.3), (33, 1, 22, 'left', 'right', 0, 0, 523.1), (34, 2, 19, 'left', 'left', 1, 1, 298.4), (35, 2, 19, 'right', 'right', 1, 1, 287.2), (36, 2, 19, 'left', 'right', 0, 1, 445.6), (37, 1, 22, 'left', 'left', 1, 1, 342.7), (38, 1, 22, 'right', 'left', 0, 1, 412.3), (39, 1, 22, 'left', 'right', 0, 0, 523.1), (40, 2, 19, 'left', 'left', 1, 1, 298.4), (41, 2, 19, 'right', 'right', 1, 1, 287.2), (42, 2, 19, 'left', 'right', 0, 1, 445.6), (43, 1, 22, 'left', 'left', 1, 1, 342.7), (44, 1, 22, 'right', 'left', 0, 1, 412.3), (45, 1, 22, 'left', 'right', 0, 0, 523.1), (46, 2, 19, 'left', 'left', 1, 1, 298.4), (47, 2, 19, 'right', 'right', 1, 1, 287.2), (48, 2, 19, 'left', 'right', 0, 1, 445.6), (49, 1, 22, 'left', 'left', 1, 1, 342.7), (50, 1, 22, 'right', 'left', 0, 1, 412.3), (51, 1, 22, 'left', 'right', 0, 0, 523.1), (52, 2, 19, 'left', 'left', 1, 1, 298.4), (53, 2, 19, 'right', 'right', 1, 1, 287.2), (54, 2, 19, 'left', 'right', 0, 1, 445.6), (55, 1, 22, 'left', 'left', 1, 1, 342.7), (56, 1, 22, 'right', 'left', 0, 1, 412.3), (57, 1, 22, 'left', 'right', 0, 0, 523.1), (58, 2, 19, 'left', 'left', 1, 1, 298.4), (59, 2, 19, 'right', 'right', 1, 1, 287.2), (60, 2, 19, 'left', 'right', 0, 1, 445.6), (61, 1, 22, 'left', 'left', 1, 1, 342.7), (62, 1, 22, 'right', 'left', 0, 1, 412.3), (63, 1, 22, 'left', 'right', 0, 0, 523.1), (64, 2, 19, 'left', 'left', 1, 1, 298.4), (65, 2, 19, 'right', 'right', 1, 1, 287.2), (66, 2, 19, 'left', 'right', 0, 1, 445.6), (67, 1, 22, 'left', 'left', 1, 1, 342.7), (68, 1, 22, 'right', 'left', 0, 1, 412.3), (69, 1, 22, 'left', 'right', 0, 0, 523.1), (70, 2, 19, 'left', 'left', 1, 1, 298.4), (71, 2, 19, 'right', 'right', 1, 1, 287.2), (72, 2, 19, 'left', 'right', 0, 1, 445.6), (73, 1, 22, 'left', 'left', 1, 1, 342.7), (74, 1, 22, 'right', 'left', 0, 1, 412.3), (75, 1, 22, 'left', 'right', 0, 0, 523.1), (76, 2, 19, 'left', 'left', 1, 1, 298.4), (77, 2, 19, 'right', 'right', 1, 1, 287.2), (78, 2, 19, 'left', 'right', 0, 1, 445.6), (79, 1, 22, 'left', 'left', 1, 1, 342.7), (80, 1, 22, 'right', 'left', 0, 1, 412.3), (81, 1, 22, 'left', 'right', 0, 0, 523.1), (82, 2, 19, 'left', 'left', 1, 1, 298.4), (83, 2, 19, 'right', 'right', 1, 1, 287.2), (84, 2, 19, 'left', 'right', 0, 1, 445.6), (85, 1, 22, 'left', 'left', 1, 1, 342.7), (86, 1, 22, 'right', 'left', 0, 1, 412.3), (87, 1, 22, 'left', 'right', 0, 0, 523.1), (88, 2, 19, 'left', 'left', 1, 1, 298.4), (89, 2, 19, 'right', 'right', 1, 1, 287.2), (90, 2, 19, 'left', 'right', 0, 1, 445.6), (91, 1, 22, 'left', 'left', 1, 1, 342.7), (92, 1, 22, 'right', 'left', 0, 1, 412.3), (93, 1, 22, 'left', 'right', 0, 0, 523.1), (94, 2, 19, 'left', 'left', 1, 1, 298.4), (95, 2, 19, 'right', 'right', 1, 1, 287.2), (96, 2, 19, 'left', 'right', 0, 1, 445.6), (97, 1, 22, 'left', 'left', 1, 1, 342.7), (98, 1, 22, 'right', 'left', 0, 1, 412.3), (99, 1, 22, 'left', 'right', 0, 0, 523.1), (100, 2, 19, 'left', 'left', 1, 1, 298.4), (101, 2, 19, 'right', 'right', 1, 1, 287.2), (102, 2, 19, 'left', 'right', 0, 1, 445.6), (103, 1, 22, 'left', 'left', 1, 1, 342.7), (104, 1, 22, 'right', 'left', 0, 1, 412.3), (105, 1, 22, 'left', 'right', 0, 0, 523.1), (106, 2, 19, 'left', 'left', 1, 1, 298.4), (107, 2, 19, 'right', 'right', 1, 1, 287.2), (108, 2, 19, 'left', 'right', 0, 1, 445.6), (109, 1, 22, 'left', 'left', 1, 1, 342.7), (110, 1, 22, 'right', 'left', 0, 1, 412.3), (111, 1, 22, 'left', 'right', 0, 0, 523.1), (112, 2, 19, 'left', 'left', 1, 1, 298.4), (113, 2, 19, 'right', 'right', 1, 1, 287.2), (114, 2, 19, 'left', 'right', 0, 1, 445.6), (115, 1, 22, 'left', 'left', 1, 1, 342.7), (116, 1, 22, 'right', 'left', 0, 1, 412.3), (117, 1, 22, 'left', 'right', 0, 0, 523.1), (118, 2, 19, 'left', 'left', 1, 1, 298.4), (119, 2, 19, 'right', 'right', 1, 1, 287.2), (120, 2, 19, 'left', 'right', 0, 1, 445.6), (121, 1, 22, 'left', 'left', 1, 1, 342.7), (122, 1, 22, 'right', 'left', 0, 1, 412.3), (123, 1, 22, 'left', 'right', 0, 0, 523.1), (124, 2, 19, 'left', 'left', 1, 1, 298.4), (125, 2, 19, 'right', 'right', 1, 1, 287.2), (126, 2, 19, 'left', 'right', 0, 1, 445.6), (127, 1, 22, 'left', 'left', 1, 1, 342.7), (128, 1, 22, 'right', 'left', 0, 1, 412.3), (129, 1, 22, 'left', 'right', 0, 0, 523.1), (130, 2, 19, 'left', 'left', 1, 1, 298.4), (131, 2, 19, 'right', 'right', 1, 1, 287.2), (132, 2, 19, 'left', 'right', 0, 1, 445.6), (133, 1, 22, 'left', 'left', 1, 1, 342.7), (134, 1, 22, 'right', 'left', 0, 1, 412.3), (135, 1, 22, 'left', 'right', 0, 0, 523.1), (136, 2, 19, 'left', 'left', 1, 1, 298.4), (137, 2, 19, 'right', 'right', 1, 1, 287.2), (138, 2, 19, 'left', 'right', 0, 1, 445.6), (139, 1, 22, 'left', 'left', 1, 1, 342.7), (140, 1, 22, 'right', 'left', 0, 1, 412.3), (141, 1, 22, 'left', 'right', 0, 0, 523.1), (142, 2, 19, 'left', 'left', 1, 1, 298.4), (143, 2, 19, 'right', 'right', 1, 1, 287.2), (144, 2, 19, 'left', 'right', 0, 1, 445.6), (145, 1, 22, 'left', 'left', 1, 1, 342.7), (146, 1, 22, 'right', 'left', 0, 1, 412.3), (147, 1, 22, 'left', 'right', 0, 0, 523.1), (148, 2, 19, 'left', 'left', 1, 1, 298.4), (149, 2, 19, 'right', 'right', 1, 1, 287.2), (150, 2, 19, 'left', 'right', 0, 1, 445.6), (151, 1, 22, 'left', 'left', 1, 1, 342.7), (152, 1, 22, 'right', 'left', 0, 1, 412.3), (153, 1, 22, 'left', 'right', 0, 0, 523.1), (154, 2, 19, 'left', 'left', 1, 1, 298.4), (155, 2, 19, 'right', 'right', 1, 1, 287.2), (156, 2, 19, 'left', 'right', 0, 1, 445.6)]</code></pre>
 </div>
 </div>
-<div id="256c7c02" class="cell" data-execution_count="19">
+<div id="8d23274f" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get only valid trials</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>cursor.execute(<span class="st">"SELECT * FROM trials WHERE valid = 1"</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>valid_trials <span class="op">=</span> cursor.fetchall()</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(valid_trials)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[(1, 1, 22, 'left', 'left', 1, 1, 342.7), (4, 2, 19, 'left', 'left', 1, 1, 298.4), (5, 2, 19, 'right', 'right', 1, 1, 287.2), (7, 1, 22, 'left', 'left', 1, 1, 342.7), (10, 2, 19, 'left', 'left', 1, 1, 298.4), (11, 2, 19, 'right', 'right', 1, 1, 287.2), (13, 1, 22, 'left', 'left', 1, 1, 342.7), (16, 2, 19, 'left', 'left', 1, 1, 298.4), (17, 2, 19, 'right', 'right', 1, 1, 287.2), (19, 1, 22, 'left', 'left', 1, 1, 342.7), (22, 2, 19, 'left', 'left', 1, 1, 298.4), (23, 2, 19, 'right', 'right', 1, 1, 287.2), (25, 1, 22, 'left', 'left', 1, 1, 342.7), (28, 2, 19, 'left', 'left', 1, 1, 298.4), (29, 2, 19, 'right', 'right', 1, 1, 287.2), (31, 1, 22, 'left', 'left', 1, 1, 342.7), (34, 2, 19, 'left', 'left', 1, 1, 298.4), (35, 2, 19, 'right', 'right', 1, 1, 287.2), (37, 1, 22, 'left', 'left', 1, 1, 342.7), (40, 2, 19, 'left', 'left', 1, 1, 298.4), (41, 2, 19, 'right', 'right', 1, 1, 287.2), (43, 1, 22, 'left', 'left', 1, 1, 342.7), (46, 2, 19, 'left', 'left', 1, 1, 298.4), (47, 2, 19, 'right', 'right', 1, 1, 287.2), (49, 1, 22, 'left', 'left', 1, 1, 342.7), (52, 2, 19, 'left', 'left', 1, 1, 298.4), (53, 2, 19, 'right', 'right', 1, 1, 287.2), (55, 1, 22, 'left', 'left', 1, 1, 342.7), (58, 2, 19, 'left', 'left', 1, 1, 298.4), (59, 2, 19, 'right', 'right', 1, 1, 287.2), (61, 1, 22, 'left', 'left', 1, 1, 342.7), (64, 2, 19, 'left', 'left', 1, 1, 298.4), (65, 2, 19, 'right', 'right', 1, 1, 287.2), (67, 1, 22, 'left', 'left', 1, 1, 342.7), (70, 2, 19, 'left', 'left', 1, 1, 298.4), (71, 2, 19, 'right', 'right', 1, 1, 287.2), (73, 1, 22, 'left', 'left', 1, 1, 342.7), (76, 2, 19, 'left', 'left', 1, 1, 298.4), (77, 2, 19, 'right', 'right', 1, 1, 287.2), (79, 1, 22, 'left', 'left', 1, 1, 342.7), (82, 2, 19, 'left', 'left', 1, 1, 298.4), (83, 2, 19, 'right', 'right', 1, 1, 287.2), (85, 1, 22, 'left', 'left', 1, 1, 342.7), (88, 2, 19, 'left', 'left', 1, 1, 298.4), (89, 2, 19, 'right', 'right', 1, 1, 287.2), (91, 1, 22, 'left', 'left', 1, 1, 342.7), (94, 2, 19, 'left', 'left', 1, 1, 298.4), (95, 2, 19, 'right', 'right', 1, 1, 287.2), (97, 1, 22, 'left', 'left', 1, 1, 342.7), (100, 2, 19, 'left', 'left', 1, 1, 298.4), (101, 2, 19, 'right', 'right', 1, 1, 287.2), (103, 1, 22, 'left', 'left', 1, 1, 342.7), (106, 2, 19, 'left', 'left', 1, 1, 298.4), (107, 2, 19, 'right', 'right', 1, 1, 287.2), (109, 1, 22, 'left', 'left', 1, 1, 342.7), (112, 2, 19, 'left', 'left', 1, 1, 298.4), (113, 2, 19, 'right', 'right', 1, 1, 287.2), (115, 1, 22, 'left', 'left', 1, 1, 342.7), (118, 2, 19, 'left', 'left', 1, 1, 298.4), (119, 2, 19, 'right', 'right', 1, 1, 287.2), (121, 1, 22, 'left', 'left', 1, 1, 342.7), (124, 2, 19, 'left', 'left', 1, 1, 298.4), (125, 2, 19, 'right', 'right', 1, 1, 287.2), (127, 1, 22, 'left', 'left', 1, 1, 342.7), (130, 2, 19, 'left', 'left', 1, 1, 298.4), (131, 2, 19, 'right', 'right', 1, 1, 287.2)]</code></pre>
+<pre><code>[(1, 1, 22, 'left', 'left', 1, 1, 342.7), (4, 2, 19, 'left', 'left', 1, 1, 298.4), (5, 2, 19, 'right', 'right', 1, 1, 287.2), (7, 1, 22, 'left', 'left', 1, 1, 342.7), (10, 2, 19, 'left', 'left', 1, 1, 298.4), (11, 2, 19, 'right', 'right', 1, 1, 287.2), (13, 1, 22, 'left', 'left', 1, 1, 342.7), (16, 2, 19, 'left', 'left', 1, 1, 298.4), (17, 2, 19, 'right', 'right', 1, 1, 287.2), (19, 1, 22, 'left', 'left', 1, 1, 342.7), (22, 2, 19, 'left', 'left', 1, 1, 298.4), (23, 2, 19, 'right', 'right', 1, 1, 287.2), (25, 1, 22, 'left', 'left', 1, 1, 342.7), (28, 2, 19, 'left', 'left', 1, 1, 298.4), (29, 2, 19, 'right', 'right', 1, 1, 287.2), (31, 1, 22, 'left', 'left', 1, 1, 342.7), (34, 2, 19, 'left', 'left', 1, 1, 298.4), (35, 2, 19, 'right', 'right', 1, 1, 287.2), (37, 1, 22, 'left', 'left', 1, 1, 342.7), (40, 2, 19, 'left', 'left', 1, 1, 298.4), (41, 2, 19, 'right', 'right', 1, 1, 287.2), (43, 1, 22, 'left', 'left', 1, 1, 342.7), (46, 2, 19, 'left', 'left', 1, 1, 298.4), (47, 2, 19, 'right', 'right', 1, 1, 287.2), (49, 1, 22, 'left', 'left', 1, 1, 342.7), (52, 2, 19, 'left', 'left', 1, 1, 298.4), (53, 2, 19, 'right', 'right', 1, 1, 287.2), (55, 1, 22, 'left', 'left', 1, 1, 342.7), (58, 2, 19, 'left', 'left', 1, 1, 298.4), (59, 2, 19, 'right', 'right', 1, 1, 287.2), (61, 1, 22, 'left', 'left', 1, 1, 342.7), (64, 2, 19, 'left', 'left', 1, 1, 298.4), (65, 2, 19, 'right', 'right', 1, 1, 287.2), (67, 1, 22, 'left', 'left', 1, 1, 342.7), (70, 2, 19, 'left', 'left', 1, 1, 298.4), (71, 2, 19, 'right', 'right', 1, 1, 287.2), (73, 1, 22, 'left', 'left', 1, 1, 342.7), (76, 2, 19, 'left', 'left', 1, 1, 298.4), (77, 2, 19, 'right', 'right', 1, 1, 287.2), (79, 1, 22, 'left', 'left', 1, 1, 342.7), (82, 2, 19, 'left', 'left', 1, 1, 298.4), (83, 2, 19, 'right', 'right', 1, 1, 287.2), (85, 1, 22, 'left', 'left', 1, 1, 342.7), (88, 2, 19, 'left', 'left', 1, 1, 298.4), (89, 2, 19, 'right', 'right', 1, 1, 287.2), (91, 1, 22, 'left', 'left', 1, 1, 342.7), (94, 2, 19, 'left', 'left', 1, 1, 298.4), (95, 2, 19, 'right', 'right', 1, 1, 287.2), (97, 1, 22, 'left', 'left', 1, 1, 342.7), (100, 2, 19, 'left', 'left', 1, 1, 298.4), (101, 2, 19, 'right', 'right', 1, 1, 287.2), (103, 1, 22, 'left', 'left', 1, 1, 342.7), (106, 2, 19, 'left', 'left', 1, 1, 298.4), (107, 2, 19, 'right', 'right', 1, 1, 287.2), (109, 1, 22, 'left', 'left', 1, 1, 342.7), (112, 2, 19, 'left', 'left', 1, 1, 298.4), (113, 2, 19, 'right', 'right', 1, 1, 287.2), (115, 1, 22, 'left', 'left', 1, 1, 342.7), (118, 2, 19, 'left', 'left', 1, 1, 298.4), (119, 2, 19, 'right', 'right', 1, 1, 287.2), (121, 1, 22, 'left', 'left', 1, 1, 342.7), (124, 2, 19, 'left', 'left', 1, 1, 298.4), (125, 2, 19, 'right', 'right', 1, 1, 287.2), (127, 1, 22, 'left', 'left', 1, 1, 342.7), (130, 2, 19, 'left', 'left', 1, 1, 298.4), (131, 2, 19, 'right', 'right', 1, 1, 287.2), (133, 1, 22, 'left', 'left', 1, 1, 342.7), (136, 2, 19, 'left', 'left', 1, 1, 298.4), (137, 2, 19, 'right', 'right', 1, 1, 287.2), (139, 1, 22, 'left', 'left', 1, 1, 342.7), (142, 2, 19, 'left', 'left', 1, 1, 298.4), (143, 2, 19, 'right', 'right', 1, 1, 287.2), (145, 1, 22, 'left', 'left', 1, 1, 342.7), (148, 2, 19, 'left', 'left', 1, 1, 298.4), (149, 2, 19, 'right', 'right', 1, 1, 287.2), (151, 1, 22, 'left', 'left', 1, 1, 342.7), (154, 2, 19, 'left', 'left', 1, 1, 298.4), (155, 2, 19, 'right', 'right', 1, 1, 287.2)]</code></pre>
 </div>
 </div>
-<div id="46edd892" class="cell" data-execution_count="20">
+<div id="f0a5df8b" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get mean RT for valid vs invalid trials</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>cursor.execute(<span class="st">"""</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT valid, AVG(rt) as mean_rt</span></span>
@@ -862,7 +866,7 @@ Warning
 <pre><code>[(0, 460.3333333333333), (1, 309.43333333333334)]</code></pre>
 </div>
 </div>
-<div id="5602f325" class="cell" data-execution_count="21">
+<div id="ba8023e3" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get mean RT for correct trials by participant</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>cursor.execute(<span class="st">"""</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT participant_id, AVG(rt) as mean_rt</span></span>
@@ -879,7 +883,7 @@ Warning
 <section id="reading-into-dictionaries" class="level3" data-number="10.7.4">
 <h3 data-number="10.7.4" class="anchored" data-anchor-id="reading-into-dictionaries"><span class="header-section-number">10.7.4</span> Reading Into Dictionaries</h3>
 <p>By default, queries return tuples. You can get dictionaries:</p>
-<div id="3ba842a6" class="cell" data-execution_count="22">
+<div id="4bfd5593" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>conn.row_factory <span class="op">=</span> sqlite3.Row</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>cursor <span class="op">=</span> conn.cursor()</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -955,20 +959,32 @@ RT: 412.3, Valid: 0
 RT: 523.1, Valid: 0
 RT: 342.7, Valid: 1
 RT: 412.3, Valid: 0
+RT: 523.1, Valid: 0
+RT: 342.7, Valid: 1
+RT: 412.3, Valid: 0
+RT: 523.1, Valid: 0
+RT: 342.7, Valid: 1
+RT: 412.3, Valid: 0
+RT: 523.1, Valid: 0
+RT: 342.7, Valid: 1
+RT: 412.3, Valid: 0
+RT: 523.1, Valid: 0
+RT: 342.7, Valid: 1
+RT: 412.3, Valid: 0
 RT: 523.1, Valid: 0</code></pre>
 </div>
 </div>
 </section>
 <section id="closing-the-connection" class="level3" data-number="10.7.5">
 <h3 data-number="10.7.5" class="anchored" data-anchor-id="closing-the-connection"><span class="header-section-number">10.7.5</span> Closing the Connection</h3>
-<div id="7b10f43f" class="cell" data-execution_count="23">
+<div id="a7378b43" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>conn.close()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="practice-sqlite" class="level3" data-number="10.7.6">
 <h3 data-number="10.7.6" class="anchored" data-anchor-id="practice-sqlite"><span class="header-section-number">10.7.6</span> Practice: SQLite</h3>
 <p>Test your understanding of SQLite by writing a query that returns the minimum and maximum RT for each participant.</p>
-<div id="061673df" class="cell" data-execution_count="24">
+<div id="1cf4d073" class="cell" data-execution_count="24">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"posner.db"</span>)</span>
@@ -993,7 +1009,7 @@ RT: 523.1, Valid: 0</code></pre>
 <li>What type is each column?</li>
 </ol>
 <p>Here is a systematic approach:</p>
-<div id="c74f76a8" class="cell" data-execution_count="25">
+<div id="a1153148" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Suppose you have a CSV file and want to figure out the schema</span></span>
@@ -1044,7 +1060,7 @@ First row: {'participant_id': '101', 'age': '23', 'response': 'agree', 'score': 
 S01,F,control,456.2,0.94
 S02,M,experimental,423.8,0.88
 S03,F,experimental,398.1,0.92</code></pre>
-<div id="e3029af5" class="cell" data-execution_count="26">
+<div id="a5b2e1c2" class="cell" data-execution_count="26">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Schema:</span></span>
@@ -1079,7 +1095,7 @@ S03,F,experimental,398.1,0.92</code></pre>
 <section id="task-1-create-the-database" class="level3" data-number="10.8.3">
 <h3 data-number="10.8.3" class="anchored" data-anchor-id="task-1-create-the-database"><span class="header-section-number">10.8.3</span> Task 1: Create the Database</h3>
 <p>Here is a starter schema. You need to complete it by adding the remaining personality columns.</p>
-<div id="f8040622" class="cell" data-execution_count="27">
+<div id="0576de8a" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sqlite3</span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"bigfive.db"</span>)</span>
@@ -1130,7 +1146,7 @@ Important
 <p>Never trust the data. Always look and inspect. Sometimes the datafile extension may be csv, but the data may in fact be space or tab separated. Always try to look at the first few lines.</p>
 </div>
 </div>
-<div id="b59551db" class="cell" data-execution_count="28">
+<div id="00c7b34b" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> csv</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"data.csv"</span>, <span class="st">"r"</span>, encoding<span class="op">=</span><span class="st">"utf-8"</span>) <span class="im">as</span> f:</span>
@@ -1310,7 +1326,8 @@ Important
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1319,8 +1336,69 @@ Important
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1334,6 +1412,7 @@ Important
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1496,44 +1575,54 @@ Important
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1632,7 +1721,10 @@ Important
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="./cPython.html" class="pagination-link" aria-label="Python">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Python</span></span>
