@@ -87,7 +87,8 @@ If you want to dive deeper into best practices for digital record keeping:
 -   [10 rules for lab notebooks (electronic)](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1012170)
 -   [How to keep a lab notebook](https://www.science.org/content/article/how-keep-lab-notebook)
 -   [Pick an electronic lab notebook](https://www.nature.com/articles/d41586-018-05895-3)
--   [Lab notebook 2023 guide](https://labfolder.com/electronic-lab-notebook-eln-research-guide/)
+-   [Ten simple rules for a computational lab notebook](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1004385)
+-   [Ten simple rules for Jupyter notebooks](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1007007)
 
 ### An example
 
