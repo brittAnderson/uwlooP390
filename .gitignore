@@ -31,3 +31,5 @@ Gemini_Generated_Image_scllpsscllpsscll.jpg
 .claude/
 
 .direnv/
+.venv/
+.uv-cache/
