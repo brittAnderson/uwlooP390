@@ -367,6 +367,15 @@ SQLite is a database that:
 A database contains tables. A table is like a CSV file with a defined structure called a schema. The schema specifies column names and types.
 
 ```{python}
+#| include: false
+# Start each render from an empty database, so the INSERT below
+# does not add another copy of the trials every time the book is built.
+import os
+if os.path.exists("posner.db"):
+    os.remove("posner.db")
+```
+
+```{python}
 import sqlite3
 
 # Connect to database (creates file if it doesn't exist)

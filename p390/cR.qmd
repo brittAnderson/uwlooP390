@@ -22,6 +22,8 @@ Next, see if you have VS code accessible from Ubuntu. Type `code` in the Ubuntu 
 
 Lastly, make sure you have installed Quarto on the linux side, following the Quarto section of the Windows appendix. You can verify the installation with `quarto --version` at your Ubuntu terminal command line. 
 
+:::
+
 ## Interfacing with VS Code
 Restart VS Code and install the R extension (look to the left panel for the extension launcher; it looks like a little set of squares).
 
@@ -39,6 +41,9 @@ To create an R interpreter in VS Code you can simply launch a new terminal and t
 install.packages("tidyverse",repos='https://mirror.csclub.uwaterloo.ca/CRAN/')
 library(tidyverse)
 ```
+
+Installing an R package from the University of Waterloo CRAN mirror.
+
 :::
 
 Occasionally, the csclub mirror goes down. Just pick one that isn't. 
