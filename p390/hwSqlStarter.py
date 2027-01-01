@@ -3,7 +3,7 @@ import urllib.request
 import csv
 import sqlite3 as s
 
-urllib.request.urlretrieve("http://openpsychometrics.org/_rawdata/BIG5.zip","BIG5.zip")
+urllib.request.urlretrieve("https://openpsychometrics.org/_rawdata/BIG5.zip","BIG5.zip")
 
 zb5 = z.ZipFile("BIG5.zip","r")
 zb5.extractall(path = ".")
@@ -17,13 +17,13 @@ cursor = big5.cursor()
 
 cursor.execute("""
 CREATE TABLE responses (
-id INTEGER PRIMARY KEY AUTOINCREMENT,
+id INTEGER PRIMARY KEY,
 race INTEGER,
 age  INTEGER,
 engnat INTEGER,
 gender INTEGER,
 hand INTEGER,
-source TEXT,
+source INTEGER,
 country TEXT,
 E1  INTEGER, 
 E2  INTEGER,  

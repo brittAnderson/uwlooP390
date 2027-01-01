@@ -346,14 +346,11 @@ print(loaded["experimenter"])
 
 ## SQLite
 
-<!-- Note to self: add in some material for the SQL Murder Mystery game -->
-<!-- https://mystery.knightlab.com/walkthrough.html -->
-<!-- https://mystery.knightlab.com/ -->
+As datasets grow, the approaches above start to strain. But size alone is not the best reason to use a database. A CSV file and pandas can handle millions of rows. What a database gives you is structure:
 
-
-As datasets grow, the approaches above start to strain. Loading a million-row CSV into memory as a list of dictionaries is slow and wasteful. What if you only need the data from participant 47? You still have to load everything.
-
-Databases solve this problem. They store data on disk in a format optimized for queries. You ask for what you need, and only that data is loaded.
+- Data can live in several linked tables, so each fact is stored once. A participant's age belongs in one place, not copied onto every one of their trials.
+- You can write rules into the database, like "no two trials can have the same participant and trial number", and the database will refuse data that breaks them.
+- You can keep adding data, a session at a time, to one file, and ask questions of all of it without loading everything into memory.
 
 SQLite is a database that:
 
@@ -362,9 +359,11 @@ SQLite is a database that:
 - Stores everything in a single `.db` file
 - Uses real SQL syntax that transfers to PostgreSQL, MySQL, and other databases
 
-### Creating a Database and Table
+### Creating a Database and Tables
 
 A database contains tables. A table is like a CSV file with a defined structure called a schema. The schema specifies column names and types.
+
+We will make two tables: one row per participant in `participants`, and one row per trial in `trials`. The `participant_id` column links them.
 
 ```{python}
 #| include: false
@@ -382,15 +381,20 @@ import sqlite3
 conn = sqlite3.connect("posner.db")
 cursor = conn.cursor()
 
-# Create table with schema
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS participants (
+        participant_id INTEGER PRIMARY KEY,
+        age INTEGER
+    )
+""")
+
 cursor.execute("""
     CREATE TABLE IF NOT EXISTS trials (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        participant_id INTEGER,
-        age INTEGER,
-        side TEXT,
+        id INTEGER PRIMARY KEY,
+        participant_id INTEGER REFERENCES participants(participant_id),
+        trial INTEGER,
         cue TEXT,
-        valid INTEGER,
+        side TEXT,
         correct INTEGER,
         rt REAL
     )
@@ -401,37 +405,51 @@ conn.commit()
 
 The schema declares:
 
-- `id`: an auto-incrementing primary key (you do not supply this)
-- `participant_id`, `age`: integers
-- `side`, `cue`: text
-- `valid`, `correct`: integers (SQLite has no boolean; use 0/1)
+- `participant_id` in `participants`: the *primary key*. Each participant appears once, and no two rows can share an id.
+- `id` in `trials`: a primary key that SQLite numbers for you (you do not supply it)
+- `participant_id` in `trials`: which participant the trial belongs to. `REFERENCES` records that it points to the `participants` table.
+- `trial`: the trial number within the session
+- `cue`, `side`: text, the side the cue pointed to and the side the target appeared on
+- `correct`: integer (SQLite has no boolean; use 0/1)
 - `rt`: real number (float)
+
+Notice there is no `valid` column. A trial is valid when the cue pointed to the side where the target appeared, so we can always work it out from `cue` and `side`. If we stored it as well, a typo could make the two disagree, and we would not know which to believe.
 
 ### Inserting Data
 
 ```{python}
-trials = [
-    (1, 22, "left", "left", 1, 1, 342.7),
-    (1, 22, "right", "left", 0, 1, 412.3),
-    (1, 22, "left", "right", 0, 0, 523.1),
-    (2, 19, "left", "left", 1, 1, 298.4),
-    (2, 19, "right", "right", 1, 1, 287.2),
-    (2, 19, "left", "right", 0, 1, 445.6),
+participants = [
+    (1, 22),
+    (2, 19),
 ]
 
+trials = [
+    # participant_id, trial, cue, side, correct, rt
+    (1, 1, "left", "left", 1, 342.7),
+    (1, 2, "left", "right", 1, 412.3),
+    (1, 3, "right", "left", 0, 523.1),
+    (2, 1, "left", "left", 1, 298.4),
+    (2, 2, "right", "right", 1, 287.2),
+    (2, 3, "right", "left", 1, 445.6),
+]
+
+# OR IGNORE: skip a participant who is already in the table
 cursor.executemany("""
-    INSERT INTO trials (participant_id, age, side, cue, valid, correct, rt)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT OR IGNORE INTO participants (participant_id, age)
+    VALUES (?, ?)
+""", participants)
+
+cursor.executemany("""
+    INSERT INTO trials (participant_id, trial, cue, side, correct, rt)
+    VALUES (?, ?, ?, ?, ?, ?)
 """, trials)
 
 conn.commit()
 ```
 
-The `?` placeholders protect against SQL injection and handle type conversion.
+The `?` placeholders protect against SQL injection and handle type conversion. Never paste values into an SQL string yourself.
 
-::: {.callout-warning}
-If you try to create the table multiple times you may get some errors. If that happens just delete the db file and start fresh. 
-:::
+Be careful about running this code more than once. The "Run It Twice" practice below shows why.
 
 ### Querying Data
 
@@ -444,46 +462,84 @@ print(cursor.fetchall())
 ```
 
 ```{python}
-# Get only valid trials
-cursor.execute("SELECT * FROM trials WHERE valid = 1")
+# Get only valid trials: the cue pointed to where the target appeared
+cursor.execute("SELECT * FROM trials WHERE cue = side")
 valid_trials = cursor.fetchall()
 print(valid_trials)
 ```
 
 ```{python}
 # Get mean RT for valid vs invalid trials
+# (cue = side) is 1 when true and 0 when false
 cursor.execute("""
-    SELECT valid, AVG(rt) as mean_rt
+    SELECT (cue = side) AS valid, AVG(rt) AS mean_rt
     FROM trials
     GROUP BY valid
 """)
 print(cursor.fetchall())
 ```
 
+To use information from both tables at once, you *join* them. This query matches each trial to its participant's row, so it can report age next to mean RT, even though age is only stored once:
+
 ```{python}
-# Get mean RT for correct trials by participant
+# Mean RT on correct trials, with each participant's age
 cursor.execute("""
-    SELECT participant_id, AVG(rt) as mean_rt
+    SELECT participants.participant_id, participants.age, AVG(trials.rt) AS mean_rt
     FROM trials
-    WHERE correct = 1
-    GROUP BY participant_id
+    JOIN participants ON trials.participant_id = participants.participant_id
+    WHERE trials.correct = 1
+    GROUP BY participants.participant_id
 """)
 print(cursor.fetchall())
 ```
 
+::: {.callout-tip}
+## Optional: The SQL Murder Mystery
+
+For more practice writing queries, try [The SQL Murder Mystery](https://mystery.knightlab.com/) from Northwestern University's Knight Lab. You solve a crime by querying a database of witnesses, interviews, and gym check-ins, in your browser. It has a [walkthrough for SQL beginners](https://mystery.knightlab.com/walkthrough.html), and it is good practice with `JOIN`, since the clues are spread over several tables. If you would rather use Python, the database file (`sql-murder-mystery.db`) is in the game's [GitHub repository](https://github.com/NUKnightLab/sql-mysteries), and it opens with the same `sqlite3` code as above.
+:::
+
 ### Practice: Run It Twice
 
-Go back and run the code from "Creating a Database and Table" and "Inserting Data" a second time. Then run `SELECT * FROM trials` again. How many trials do you have now? Did you get an error? Now rerun the query for mean RT on valid and invalid trials. Did the means change? Why is this a problem for a real experiment?
+Go back and run the code from "Creating a Database and Tables" and "Inserting Data" a second time. Then run `SELECT * FROM trials` again. How many trials do you have now? How many participants? Did you get an error? Now rerun the query for mean RT on valid and invalid trials. Did the means change? Why is this a problem for a real experiment?
 
 ::: {.callout-tip collapse="true"}
 ## Answer
 
-You have 12 trials instead of 6, and no error. `CREATE TABLE IF NOT EXISTS` quietly does nothing because the table is already there, and the `INSERT` adds the same six trials again with new ids (7 through 12). The database has no way to know they are the same trials.
+You have 12 trials instead of 6, still 2 participants, and no error. `CREATE TABLE IF NOT EXISTS` quietly does nothing because the tables are already there. The participants were skipped, because `participant_id` is their primary key and we said `OR IGNORE`. But nothing told the database that a trial can only be stored once, so the `INSERT` added the same six trials again with new ids (7 through 12).
 
 The means do not change, because every trial was copied exactly once. The counts doubled, though. Anything that depends on how many trials you have, like a standard error, a t-test, or the number of trials per condition, is now wrong, and nothing warned you. In your own work this happens when you rerun a data collection or import script, or import the same file twice.
-
-Some ways to protect yourself: check the row count after every import; rebuild the database from your raw data files instead of adding to an old one; or record a trial number and tell the database that each participant and trial number pair must be `UNIQUE`, so that it refuses a duplicate instead of storing it.
 :::
+
+### Letting the Database Say No
+
+The fix is to write the rule into the schema: each participant and trial number pair may appear only once. Add a `UNIQUE` line to the `trials` table:
+
+```{python}
+# A scratch database that lives only in memory, so posner.db is untouched
+demo = sqlite3.connect(":memory:")
+demo.execute("""
+    CREATE TABLE trials (
+        id INTEGER PRIMARY KEY,
+        participant_id INTEGER,
+        trial INTEGER,
+        rt REAL,
+        UNIQUE (participant_id, trial)
+    )
+""")
+
+demo.execute("INSERT INTO trials (participant_id, trial, rt) VALUES (1, 1, 342.7)")
+
+try:
+    # The same trial a second time
+    demo.execute("INSERT INTO trials (participant_id, trial, rt) VALUES (1, 1, 342.7)")
+except sqlite3.IntegrityError as error:
+    print("Refused:", error)
+
+demo.close()
+```
+
+Now the second run stops with an error instead of quietly doubling your data. That is what you want: an error you can see is far better than a wrong answer you cannot. To check this yourself, add `UNIQUE (participant_id, trial)` to your own `trials` table, delete `posner.db`, and run the practice again.
 
 ### Reading Into Dictionaries
 
@@ -498,7 +554,26 @@ rows = cursor.fetchall()
 
 # sqlite3.Row objects can be accessed like dictionaries
 for row in rows:
-    print(f"RT: {row['rt']}, Valid: {row['valid']}")
+    print(f"Trial {row['trial']}: RT {row['rt']}, cue {row['cue']}, target {row['side']}")
+```
+
+### Handing Off to pandas
+
+In practice, researchers often use SQL to pick out the data they want and then analyze it in pandas. `pd.read_sql_query` runs a query and gives you back a dataframe:
+
+```{python}
+import pandas as pd
+
+df = pd.read_sql_query("""
+    SELECT participants.participant_id, participants.age,
+           trials.trial, (trials.cue = trials.side) AS valid, trials.rt
+    FROM trials
+    JOIN participants ON trials.participant_id = participants.participant_id
+    WHERE trials.correct = 1
+""", conn)
+
+print(df)
+print(df.groupby("valid")["rt"].mean())
 ```
 
 ### Closing the Connection
@@ -573,7 +648,7 @@ The schema would be:
 
 ```sql
 CREATE TABLE survey (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INTEGER PRIMARY KEY,
     participant_id INTEGER,
     age INTEGER,
     response TEXT,
@@ -599,7 +674,7 @@ S03,F,experimental,398.1,0.92
 # Schema:
 """
 CREATE TABLE experiment (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id INTEGER PRIMARY KEY,
     subject TEXT,
     gender TEXT,
     condition TEXT,
@@ -621,7 +696,8 @@ It is also quite common to use SQL to talk to remote computers (servers) for acc
 
 We will use data from the **Big Five Personality Test** available at [Open Psychometrics](https://openpsychometrics.org/_rawdata/). This dataset contains responses from a large number of participants answering 50 questions measuring five personality dimensions: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism (OCEAN).
 
-o2. Download the **BIG5** dataset (codebook is included)
+1. Go to [https://openpsychometrics.org/_rawdata/](https://openpsychometrics.org/_rawdata/)
+2. Download the **BIG5** dataset (codebook is included)
 3. Extract the ZIP file
 4. Locate `data.csv`
 
@@ -647,7 +723,7 @@ cursor = conn.cursor()
 
 cursor.execute("""
     CREATE TABLE IF NOT EXISTS responses (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id INTEGER PRIMARY KEY,
         race INTEGER,
         age INTEGER,
         engnat INTEGER,

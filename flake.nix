@@ -10,7 +10,7 @@
         inherit system;
       };
       python = pkgs.python3.withPackages (ps: with ps; [
-        numpy matplotlib tkinter jupyter ipykernel scipy
+        numpy matplotlib tkinter jupyter ipykernel scipy pandas
       ]);
 
       # Base interpreter for uv: the Python version the book tells students
