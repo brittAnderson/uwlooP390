@@ -471,6 +471,20 @@ cursor.execute("""
 print(cursor.fetchall())
 ```
 
+### Practice: Run It Twice
+
+Go back and run the code from "Creating a Database and Table" and "Inserting Data" a second time. Then run `SELECT * FROM trials` again. How many trials do you have now? Did you get an error? Now rerun the query for mean RT on valid and invalid trials. Did the means change? Why is this a problem for a real experiment?
+
+::: {.callout-tip collapse="true"}
+## Answer
+
+You have 12 trials instead of 6, and no error. `CREATE TABLE IF NOT EXISTS` quietly does nothing because the table is already there, and the `INSERT` adds the same six trials again with new ids (7 through 12). The database has no way to know they are the same trials.
+
+The means do not change, because every trial was copied exactly once. The counts doubled, though. Anything that depends on how many trials you have, like a standard error, a t-test, or the number of trials per condition, is now wrong, and nothing warned you. In your own work this happens when you rerun a data collection or import script, or import the same file twice.
+
+Some ways to protect yourself: check the row count after every import; rebuild the database from your raw data files instead of adding to an old one; or record a trial number and tell the database that each participant and trial number pair must be `UNIQUE`, so that it refuses a duplicate instead of storing it.
+:::
+
 ### Reading Into Dictionaries
 
 By default, queries return tuples. You can get dictionaries:
